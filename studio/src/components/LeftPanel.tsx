@@ -304,7 +304,7 @@ export const LeftPanel: React.FC<LeftPanelProps> = ({
         <div className="flex items-center justify-between">
           <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-            12 套「小Lin说」模板库
+            商业金融类模板
           </h2>
           <span className="text-[11px] text-zinc-500">当前 {state.templateId}</span>
         </div>
