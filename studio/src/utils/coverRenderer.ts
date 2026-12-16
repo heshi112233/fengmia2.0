@@ -5,6 +5,7 @@ import {
   AspectRatioKey,
   CoverState,
   FontStyleType,
+  LayerBoundsMap,
   ProceduralBgStyle,
 } from '../types/cover';
 import { getDemoPresenterPlaceholder } from './backgroundRemoval';
@@ -480,6 +481,7 @@ function drawSubjectWithRimAndFade(
   }
 
   ctx.drawImage(off, dx - padX, dy - padY);
+  return { x: dx, y: dy, width: drawW, height: drawH };
 }
 
 interface TextSegment {
@@ -702,7 +704,8 @@ export async function renderCoverToCanvas(
   canvas: HTMLCanvasElement,
   state: CoverState,
   options: RenderOptions = {}
-): Promise<void> {
+): Promise<LayerBoundsMap> {
+  const emptyBounds: LayerBoundsMap = { title: null, subject: null, secondary: null };
   const spec = ASPECT_RATIOS[state.aspectRatio];
   const w = spec.width;
   const h = spec.height;
@@ -710,10 +713,11 @@ export async function renderCoverToCanvas(
   if (canvas.height !== h) canvas.height = h;
 
   const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  if (!ctx) return emptyBounds;
 
   const tpl = TEMPLATE_MAP[state.templateId];
   const isHorizontal = state.aspectRatio === '16:9' || state.aspectRatio === '4:3';
+  const bounds: LayerBoundsMap = { title: null, subject: null, secondary: null };
 
   ctx.clearRect(0, 0, w, h);
 
@@ -725,7 +729,7 @@ export async function renderCoverToCanvas(
       if (options.includeSafeZones && state.showSafeZones) {
         drawSafeZoneOverlay(ctx, state.aspectRatio, w, h);
       }
-      return;
+      return emptyBounds;
     } catch {
       // 降级回标准模式
     }
@@ -786,7 +790,9 @@ export async function renderCoverToCanvas(
   let secondaryHeight = h * 0.68;
 
   if (state.aspectRatio === '3:4') {
-    textAnchorX = isDuelMode && !hasSecondary ? w * 0.5 : isDuelMode ? w * 0.08 : w * 0.5;
+    textAnchorX =
+      (isDuelMode && !hasSecondary ? w * 0.5 : isDuelMode ? w * 0.08 : w * 0.5) +
+      state.titleOffsetX;
     textAlign = isDuelMode && hasSecondary ? 'left' : 'center';
     textCenterY = h * 0.215 + state.titleOffsetY;
     subjectCenterX = (isDuelMode || hasSecondary ? w * 0.31 : w * 0.5) + state.subjectOffsetX;
@@ -797,7 +803,7 @@ export async function renderCoverToCanvas(
     secondaryBottomY = h * 1.0 + state.secondaryOffsetY;
     secondaryHeight = h * 0.68 * state.secondaryScale;
   } else if (state.aspectRatio === '9:16') {
-    textAnchorX = w * 0.5;
+    textAnchorX = w * 0.5 + state.titleOffsetX;
     textAlign = 'center';
     textCenterY = h * 0.255 + state.titleOffsetY;
     subjectCenterX = (hasSecondary ? w * 0.33 : w * 0.5) + state.subjectOffsetX;
@@ -810,7 +816,7 @@ export async function renderCoverToCanvas(
   } else if (state.aspectRatio === '16:9') {
     const flip = state.layoutFlip;
     textAlign = 'center';
-    textAnchorX = flip ? w * 0.69 : w * 0.31;
+    textAnchorX = (flip ? w * 0.69 : w * 0.31) + state.titleOffsetX;
     textCenterY = h * 0.5 + state.titleOffsetY;
     subjectCenterX = (flip ? w * 0.24 : w * 0.75) + state.subjectOffsetX;
     subjectBottomY = h * 1.03 + state.subjectOffsetY;
@@ -822,7 +828,7 @@ export async function renderCoverToCanvas(
   } else if (state.aspectRatio === '4:3') {
     const flip = state.layoutFlip;
     textAlign = 'center';
-    textAnchorX = flip ? w * 0.68 : w * 0.32;
+    textAnchorX = (flip ? w * 0.68 : w * 0.32) + state.titleOffsetX;
     textCenterY = h * 0.5 + state.titleOffsetY;
     // B站 4:3 内置 16:9 安全带（Y = 0.125 ~ 0.875）
     subjectCenterX = (flip ? w * 0.25 : w * 0.75) + state.subjectOffsetX;
@@ -838,7 +844,7 @@ export async function renderCoverToCanvas(
   if (state.secondaryUrl) {
     try {
       const secImg = await loadImageCached(state.secondaryUrl);
-      drawSubjectWithRimAndFade(
+      const secRect = drawSubjectWithRimAndFade(
         ctx,
         secImg,
         secondaryCenterX,
@@ -847,6 +853,11 @@ export async function renderCoverToCanvas(
         state,
         true
       );
+      bounds.secondary = {
+        id: 'secondary',
+        label: '副人物 / 道具',
+        ...secRect,
+      };
     } catch {
       // 忽略加载失败
     }
@@ -889,7 +900,7 @@ export async function renderCoverToCanvas(
       ctx.fillStyle = halo;
       ctx.fillRect(0, 0, w, h);
 
-      drawSubjectWithRimAndFade(
+      const subjRect = drawSubjectWithRimAndFade(
         ctx,
         subjImg,
         subjectCenterX,
@@ -898,6 +909,11 @@ export async function renderCoverToCanvas(
         state,
         false
       );
+      bounds.subject = {
+        id: 'subject',
+        label: '主人物',
+        ...subjRect,
+      };
     }
   } catch {
     // 忽略人物渲染异常
@@ -1019,10 +1035,54 @@ export async function renderCoverToCanvas(
 
   ctx.restore();
 
+  // 计算标题块真实外接包围盒供画布拖拽/缩放交互
+  let maxTextW = 0;
+  ctx.save();
+  if (state.line1.trim()) {
+    ctx.font = `900 ${line1Size}px ${fontFamily}`;
+    maxTextW = Math.max(maxTextW, ctx.measureText(state.line1).width);
+  }
+  if (state.line2.trim()) {
+    ctx.font = `900 ${line2Size}px ${fontFamily}`;
+    maxTextW = Math.max(maxTextW, ctx.measureText(state.line2).width);
+  }
+  if (state.showEnSubtitle && state.enSubtitle.trim()) {
+    ctx.font = `600 ${enSize}px "Arial Narrow", "Impact", "Segoe UI", sans-serif`;
+    const chars = Array.from(state.enSubtitle.toUpperCase());
+    const enW =
+      chars.reduce((s, c) => s + ctx.measureText(c).width, 0) +
+      enSize * 0.22 * Math.max(0, chars.length - 1);
+    maxTextW = Math.max(maxTextW, enW);
+  }
+  if (state.showBadge && state.badgeText.trim()) {
+    ctx.font = `800 ${badgeSize}px "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif`;
+    maxTextW = Math.max(maxTextW, ctx.measureText(state.badgeText).width + badgeSize * 1.7);
+  }
+  ctx.restore();
+
+  if (maxTextW > 0 && blockH > 0) {
+    const padX = 28;
+    const padY = 20;
+    const boxW = maxTextW + padX * 2;
+    const boxH = blockH + padY * 2;
+    const boxX = textAlign === 'center' ? textAnchorX - boxW / 2 : textAnchorX - padX;
+    const boxY = textCenterY - boxH / 2;
+    bounds.title = {
+      id: 'title',
+      label: '标题文字',
+      x: boxX,
+      y: boxY,
+      width: boxW,
+      height: boxH,
+    };
+  }
+
   // 7. 安全区参考线（仅预览时绘制，导出强制关闭）
   if (options.includeSafeZones && state.showSafeZones) {
     drawSafeZoneOverlay(ctx, state.aspectRatio, w, h);
   }
+
+  return bounds;
 }
 
 export async function exportSingleCover(

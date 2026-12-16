@@ -32,6 +32,7 @@ function createInitialState(): CoverState {
     fontStyle: t.defaultFontStyle,
     titleScale: 1,
     tiltDeg: t.defaultTiltDeg,
+    titleOffsetX: 0,
     titleOffsetY: 0,
     primaryColor: t.primaryColor,
     highlightTop: t.highlightTop,
@@ -251,6 +252,7 @@ export function App() {
 
         <CanvasStage
           state={state}
+          onUpdateFields={updateFields}
           onFlipLayout={() => updateFields({ layoutFlip: !state.layoutFlip })}
           onShuffleBgSeed={() => updateFields({ bgSeed: state.bgSeed + 1 })}
           onExportSingle={handleExportSingle}

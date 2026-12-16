@@ -192,8 +192,8 @@ export const RightPanel: React.FC<RightPanelProps> = ({
                 </label>
                 <input
                   type="range"
-                  min={0.7}
-                  max={1.35}
+                  min={0.45}
+                  max={2.0}
                   step={0.02}
                   value={state.titleScale}
                   onChange={(e) => onUpdate({ titleScale: parseFloat(e.target.value) })}
@@ -214,21 +214,42 @@ export const RightPanel: React.FC<RightPanelProps> = ({
                   className="w-full accent-amber-400"
                 />
 
-                <label className="flex justify-between">
-                  <span>标题上下微调</span>
-                  <span className="text-zinc-200 font-mono">{state.titleOffsetY}px</span>
-                </label>
-                <input
-                  type="range"
-                  min={-140}
-                  max={140}
-                  step={4}
-                  value={state.titleOffsetY}
-                  onChange={(e) =>
-                    onUpdate({ titleOffsetY: parseInt(e.target.value, 10) })
-                  }
-                  className="w-full accent-amber-400"
-                />
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="flex justify-between mb-1">
+                      <span>左右偏移</span>
+                      <span className="text-zinc-200 font-mono">{state.titleOffsetX}px</span>
+                    </label>
+                    <input
+                      type="range"
+                      min={-450}
+                      max={450}
+                      step={5}
+                      value={state.titleOffsetX}
+                      onChange={(e) =>
+                        onUpdate({ titleOffsetX: parseInt(e.target.value, 10) })
+                      }
+                      className="w-full accent-amber-400"
+                    />
+                  </div>
+                  <div>
+                    <label className="flex justify-between mb-1">
+                      <span>上下偏移</span>
+                      <span className="text-zinc-200 font-mono">{state.titleOffsetY}px</span>
+                    </label>
+                    <input
+                      type="range"
+                      min={-450}
+                      max={450}
+                      step={5}
+                      value={state.titleOffsetY}
+                      onChange={(e) =>
+                        onUpdate({ titleOffsetY: parseInt(e.target.value, 10) })
+                      }
+                      className="w-full accent-amber-400"
+                    />
+                  </div>
+                </div>
               </div>
 
               {/* 双色与显示开关 */}
@@ -298,8 +319,8 @@ export const RightPanel: React.FC<RightPanelProps> = ({
               </label>
               <input
                 type="range"
-                min={0.65}
-                max={1.55}
+                min={0.35}
+                max={2.4}
                 step={0.02}
                 value={state.subjectScale}
                 onChange={(e) => onUpdate({ subjectScale: parseFloat(e.target.value) })}
@@ -314,8 +335,8 @@ export const RightPanel: React.FC<RightPanelProps> = ({
                   </label>
                   <input
                     type="range"
-                    min={-280}
-                    max={280}
+                    min={-500}
+                    max={500}
                     step={5}
                     value={state.subjectOffsetX}
                     onChange={(e) =>
@@ -331,8 +352,8 @@ export const RightPanel: React.FC<RightPanelProps> = ({
                   </label>
                   <input
                     type="range"
-                    min={-180}
-                    max={220}
+                    min={-500}
+                    max={500}
                     step={5}
                     value={state.subjectOffsetY}
                     onChange={(e) =>
@@ -410,8 +431,8 @@ export const RightPanel: React.FC<RightPanelProps> = ({
                   </label>
                   <input
                     type="range"
-                    min={0.5}
-                    max={1.5}
+                    min={0.3}
+                    max={2.2}
                     step={0.02}
                     value={state.secondaryScale}
                     onChange={(e) =>
@@ -421,8 +442,8 @@ export const RightPanel: React.FC<RightPanelProps> = ({
                   />
                   <input
                     type="range"
-                    min={-320}
-                    max={320}
+                    min={-500}
+                    max={500}
                     step={5}
                     value={state.secondaryOffsetX}
                     onChange={(e) =>

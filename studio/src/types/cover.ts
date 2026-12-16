@@ -132,9 +132,10 @@ export interface CoverState {
 
   /** 字体与版式微调 */
   fontStyle: FontStyleType;
-  titleScale: number; // 0.7 - 1.35
+  titleScale: number; // 0.45 - 2.0
   tiltDeg: number; // -10 - 6
-  titleOffsetY: number; // -120 - 120
+  titleOffsetX: number; // -450 - 450
+  titleOffsetY: number; // -450 - 450
   primaryColor: string;
   highlightTop: string;
   highlightBottom: string;
@@ -176,6 +177,19 @@ export interface CoverState {
   bgDecorPattern: boolean;
   bgSeed: number;
 }
+
+export type InteractiveLayerId = 'title' | 'subject' | 'secondary';
+
+export interface LayerBounds {
+  id: InteractiveLayerId;
+  label: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export type LayerBoundsMap = Record<InteractiveLayerId, LayerBounds | null>;
 
 export type AiProviderType =
   | 'openai-compatible'
