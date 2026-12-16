@@ -1,0 +1,376 @@
+import React, { useRef, useState } from 'react';
+import {
+  ImagePlus,
+  Scissors,
+  Sparkles,
+  Trash2,
+  UserPlus,
+  Wand2,
+} from 'lucide-react';
+import { TEMPLATES } from '../data/templates';
+import {
+  CoverState,
+  TemplateConfig,
+  TemplateGroup,
+  TemplateId,
+} from '../types/cover';
+import { RemovalProgress } from '../utils/backgroundRemoval';
+
+interface LeftPanelProps {
+  state: CoverState;
+  onUploadSubject: (file: File) => void;
+  onClearSubject: () => void;
+  onTriggerCutout: () => void;
+  cutoutProgress: RemovalProgress | null;
+  onToggleUseCutout: (use: boolean) => void;
+  onUploadSecondary: (file: File) => void;
+  onClearSecondary: () => void;
+  onUpdateFields: (patch: Partial<CoverState>) => void;
+  onSmartParseTitle: () => void;
+  onSelectTemplate: (tpl: TemplateConfig) => void;
+}
+
+const GROUPS: Array<{ id: TemplateGroup; label: string }> = [
+  { id: 'all', label: '全部12套' },
+  { id: 'business', label: '商业博弈' },
+  { id: 'tech', label: '科技悬疑' },
+  { id: 'bright', label: '亮色热梗' },
+  { id: 'editorial', label: '纪实专栏' },
+];
+
+export const LeftPanel: React.FC<LeftPanelProps> = ({
+  state,
+  onUploadSubject,
+  onClearSubject,
+  onTriggerCutout,
+  cutoutProgress,
+  onToggleUseCutout,
+  onUploadSecondary,
+  onClearSecondary,
+  onUpdateFields,
+  onSmartParseTitle,
+  onSelectTemplate,
+}) => {
+  const subjectInputRef = useRef<HTMLInputElement>(null);
+  const secondaryInputRef = useRef<HTMLInputElement>(null);
+  const [group, setGroup] = useState<TemplateGroup>('all');
+
+  const filteredTemplates =
+    group === 'all' ? TEMPLATES : TEMPLATES.filter((t) => t.group === group);
+
+  const handleDropSubject = (e: React.DragEvent) => {
+    e.preventDefault();
+    const f = e.dataTransfer.files?.[0];
+    if (f && f.type.startsWith('image/')) {
+      onUploadSubject(f);
+    }
+  };
+
+  return (
+    <aside className="w-[340px] shrink-0 border-r border-zinc-800 bg-zinc-900/60 flex flex-col overflow-y-auto p-3.5 gap-4">
+      {/* 1. 人物照片区 */}
+      <section className="space-y-2.5">
+        <div className="flex items-center justify-between">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-1.5">
+            <span className="w-4 h-4 rounded-full bg-amber-400 text-zinc-950 text-[10px] font-black flex items-center justify-center">
+              1
+            </span>
+            放入人物照片
+          </h2>
+          {state.subjectOriginalUrl && (
+            <button
+              onClick={onClearSubject}
+              className="text-[11px] text-zinc-400 hover:text-rose-400 flex items-center gap-1"
+            >
+              <Trash2 className="w-3 h-3" /> 恢复示例人像
+            </button>
+          )}
+        </div>
+
+        <div
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={handleDropSubject}
+          onClick={() => subjectInputRef.current?.click()}
+          className="border border-dashed border-zinc-700 hover:border-amber-400/70 bg-zinc-950/70 rounded-xl p-3 cursor-pointer transition flex items-center gap-3"
+        >
+          <input
+            ref={subjectInputRef}
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) onUploadSubject(f);
+              e.target.value = '';
+            }}
+          />
+          {state.subjectOriginalUrl ? (
+            <img
+              src={
+                state.useCutout && state.subjectCutoutUrl
+                  ? state.subjectCutoutUrl
+                  : state.subjectOriginalUrl
+              }
+              alt="主角预览"
+              className="w-12 h-14 object-cover rounded-lg bg-zinc-800 shrink-0"
+            />
+          ) : (
+            <div className="w-12 h-14 rounded-lg bg-zinc-800/80 flex items-center justify-center text-zinc-400 shrink-0">
+              <ImagePlus className="w-5 h-5" />
+            </div>
+          )}
+          <div className="min-w-0 flex-1">
+            <div className="text-xs font-semibold text-zinc-200 truncate">
+              {state.subjectOriginalUrl ? '点击更换人物照片' : '点击或拖入人物半身照'}
+            </div>
+            <div className="text-[11px] text-zinc-400 mt-0.5">
+              支持 JPG/PNG/透明底，浅色衬衫效果更佳
+            </div>
+          </div>
+        </div>
+
+        {/* 一键抠图与模式切换 */}
+        <div className="flex items-center gap-2">
+          <button
+            onClick={onTriggerCutout}
+            disabled={
+              !state.subjectOriginalUrl ||
+              (cutoutProgress !== null &&
+                (cutoutProgress.stage === 'loading' ||
+                  cutoutProgress.stage === 'processing'))
+            }
+            className="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-amber-300 disabled:opacity-40 flex items-center justify-center gap-1.5 transition"
+          >
+            <Scissors className="w-3.5 h-3.5" />
+            <span>{state.subjectCutoutUrl ? '重新本地抠图' : '一键本地AI抠图'}</span>
+          </button>
+
+          <button
+            onClick={() => onToggleUseCutout(!state.useCutout)}
+            className={`py-1.5 px-2.5 rounded-lg text-xs border transition ${
+              state.useCutout
+                ? 'bg-amber-400/15 border-amber-400/50 text-amber-300'
+                : 'bg-sky-500/15 border-sky-500/40 text-sky-300'
+            }`}
+            title="切换抠图背光融合 vs 现场实拍整图直出"
+          >
+            {state.useCutout ? '抠图模式' : '实拍整图'}
+          </button>
+        </div>
+
+        {cutoutProgress && (
+          <div className="rounded-lg bg-zinc-950 border border-zinc-800 p-2 space-y-1">
+            <div className="flex justify-between text-[11px]">
+              <span
+                className={
+                  cutoutProgress.stage === 'error' ? 'text-rose-400' : 'text-zinc-300'
+                }
+              >
+                {cutoutProgress.message}
+              </span>
+              <span className="text-amber-300 font-mono">{cutoutProgress.percent}%</span>
+            </div>
+            <div className="h-1 bg-zinc-800 rounded-full overflow-hidden">
+              <div
+                className={`h-full transition-all ${
+                  cutoutProgress.stage === 'error' ? 'bg-rose-500' : 'bg-amber-400'
+                }`}
+                style={{ width: `${cutoutProgress.percent}%` }}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* 可选副人物 / 大佬 / 道具 */}
+        <div className="flex items-center gap-2 pt-0.5">
+          <input
+            ref={secondaryInputRef}
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) onUploadSecondary(f);
+              e.target.value = '';
+            }}
+          />
+          <button
+            onClick={() => secondaryInputRef.current?.click()}
+            className="flex-1 py-1.5 px-2.5 rounded-lg text-[11px] bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 flex items-center justify-center gap-1.5"
+          >
+            <UserPlus className="w-3.5 h-3.5 text-zinc-400" />
+            {state.secondaryUrl ? '更换对标大佬/道具图' : '+ 叠加大佬头像/产品道具(可选)'}
+          </button>
+          {state.secondaryUrl && (
+            <button
+              onClick={onClearSecondary}
+              className="p-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-zinc-400 hover:text-rose-400"
+              title="移除副人物"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
+      </section>
+
+      <div className="border-t border-zinc-800/80" />
+
+      {/* 2. 封面标题输入与智能重构 */}
+      <section className="space-y-2.5">
+        <div className="flex items-center justify-between">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-1.5">
+            <span className="w-4 h-4 rounded-full bg-amber-400 text-zinc-950 text-[10px] font-black flex items-center justify-center">
+              2
+            </span>
+            输入短视频封面标题
+          </h2>
+        </div>
+
+        <textarea
+          rows={2}
+          value={state.rawTitleInput}
+          onChange={(e) => onUpdateFields({ rawTitleInput: e.target.value })}
+          placeholder="输入视频原标题，例如：英伟达暴跌背后到底发生了什么？"
+          className="w-full rounded-xl bg-zinc-950 border border-zinc-700 focus:border-amber-400 px-3 py-2 text-xs text-zinc-100 placeholder:text-zinc-500 focus:outline-none resize-none"
+        />
+
+        <button
+          onClick={onSmartParseTitle}
+          className="w-full py-2 px-3 rounded-xl text-xs font-bold bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-amber-300 flex items-center justify-center gap-1.5 transition"
+        >
+          <Wand2 className="w-3.5 h-3.5" />
+          <span>智能拆行 + 配英文微标 + 推荐模板</span>
+        </button>
+
+        {/* 三层文本精修框 */}
+        <div className="grid grid-cols-2 gap-2">
+          <div>
+            <label className="text-[11px] text-zinc-400 block mb-1">第1行（引子）</label>
+            <input
+              type="text"
+              value={state.line1}
+              onChange={(e) => onUpdateFields({ line1: e.target.value })}
+              className="w-full rounded-lg bg-zinc-950 border border-zinc-800 focus:border-amber-400 px-2.5 py-1.5 text-xs text-zinc-100 focus:outline-none"
+            />
+          </div>
+          <div>
+            <label className="text-[11px] text-zinc-400 block mb-1">第2行（爆点大词）</label>
+            <input
+              type="text"
+              value={state.line2}
+              onChange={(e) => onUpdateFields({ line2: e.target.value })}
+              className="w-full rounded-lg bg-zinc-950 border border-zinc-800 focus:border-amber-400 px-2.5 py-1.5 text-xs text-zinc-100 focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2">
+          <div>
+            <label className="text-[11px] text-zinc-400 block mb-1">高亮变色关键词</label>
+            <input
+              type="text"
+              value={state.highlightWords}
+              onChange={(e) => onUpdateFields({ highlightWords: e.target.value })}
+              placeholder="空格或逗号分隔"
+              className="w-full rounded-lg bg-zinc-950 border border-zinc-800 focus:border-amber-400 px-2.5 py-1.5 text-xs text-amber-300 focus:outline-none"
+            />
+          </div>
+          <div>
+            <label className="text-[11px] text-zinc-400 block mb-1">追问 / 栏目胶囊</label>
+            <input
+              type="text"
+              value={state.badgeText}
+              onChange={(e) => onUpdateFields({ badgeText: e.target.value })}
+              className="w-full rounded-lg bg-zinc-950 border border-zinc-800 focus:border-amber-400 px-2.5 py-1.5 text-xs text-zinc-100 focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className="text-[11px] text-zinc-400 block mb-1">L0 英文微副标（高级感灵魂）</label>
+          <input
+            type="text"
+            value={state.enSubtitle}
+            onChange={(e) => onUpdateFields({ enSubtitle: e.target.value })}
+            className="w-full rounded-lg bg-zinc-950 border border-zinc-800 focus:border-amber-400 px-2.5 py-1.5 text-[11px] tracking-wider uppercase text-zinc-300 focus:outline-none"
+          />
+        </div>
+      </section>
+
+      <div className="border-t border-zinc-800/80" />
+
+      {/* 3. 12 套模板画廊 */}
+      <section className="space-y-2.5 pb-4">
+        <div className="flex items-center justify-between">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            12 套「小Lin说」模板库
+          </h2>
+          <span className="text-[11px] text-zinc-500">当前 {state.templateId}</span>
+        </div>
+
+        <div className="flex flex-wrap gap-1">
+          {GROUPS.map((g) => (
+            <button
+              key={g.id}
+              onClick={() => setGroup(g.id)}
+              className={`px-2 py-1 rounded-md text-[11px] transition ${
+                group === g.id
+                  ? 'bg-zinc-200 text-zinc-950 font-bold'
+                  : 'bg-zinc-950 text-zinc-400 hover:text-zinc-200 border border-zinc-800'
+              }`}
+            >
+              {g.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-2 gap-2">
+          {filteredTemplates.map((tpl) => {
+            const active = state.templateId === tpl.id;
+            return (
+              <button
+                key={tpl.id}
+                onClick={() => onSelectTemplate(tpl)}
+                title={tpl.description}
+                className={`text-left rounded-xl p-2.5 border transition flex flex-col gap-1.5 ${
+                  active
+                    ? 'bg-zinc-800/90 border-amber-400 shadow-lg shadow-amber-500/10'
+                    : 'bg-zinc-950/70 border-zinc-800 hover:border-zinc-600'
+                }`}
+              >
+                <div className="flex items-center justify-between w-full">
+                  <span
+                    className={`text-[10px] font-black px-1.5 py-0.5 rounded ${
+                      active
+                        ? 'bg-amber-400 text-zinc-950'
+                        : 'bg-zinc-800 text-zinc-300'
+                    }`}
+                  >
+                    {tpl.id}
+                  </span>
+                  <div className="flex items-center gap-1">
+                    <span
+                      className="w-2.5 h-2.5 rounded-full border border-white/20"
+                      style={{ backgroundColor: tpl.bgBaseColor }}
+                    />
+                    <span
+                      className="w-2.5 h-2.5 rounded-full border border-white/20"
+                      style={{ backgroundColor: tpl.highlightTop }}
+                    />
+                  </div>
+                </div>
+                <div className="text-xs font-bold text-zinc-100 leading-snug">
+                  {tpl.shortName}
+                </div>
+                <div className="text-[10px] text-zinc-400 truncate">
+                  {tpl.samples[0]}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+    </aside>
+  );
+};

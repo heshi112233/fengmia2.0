@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/canvasstage.tsx","./src/components/leftpanel.tsx","./src/components/rightpanel.tsx","./src/components/topbar.tsx","./src/data/templates.ts","./src/types/cover.ts","./src/utils/aipromptbuilder.ts","./src/utils/backgroundremoval.ts","./src/utils/coverrenderer.ts","./src/utils/titleparser.ts"],"version":"5.9.3"}

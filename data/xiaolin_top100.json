@@ -1,0 +1,2006 @@
+{
+  "creator": {
+    "nickname": "小Lin说",
+    "douyinId": "lindsay.zou",
+    "ipLocation": "北京",
+    "followersText": "1459.5万",
+    "totalLikesText": "7150.7万",
+    "totalWorks": 560,
+    "profileUrl": "https://www.douyin.com/user/MS4wLjABAAAAunpkE2IXyHAxm4A24G5d1Cf5141pnZy8HwNR5f2-6pI_GYBVR-Pv23uFyfMPB_9I",
+    "collectedAt": "2026-12-16"
+  },
+  "stats": {
+    "totalCollected": 100,
+    "pinnedCount": 3,
+    "coCreatedCount": 6,
+    "noteCount": 1,
+    "avgLikes": 206130,
+    "medianLikes": 140500,
+    "maxLikes": 1511000,
+    "minLikes": 20000,
+    "templateDistribution": [
+      {
+        "id": "T01",
+        "name": "宏观危机·暗金大片",
+        "count": 12,
+        "percentage": 12
+      },
+      {
+        "id": "T02",
+        "name": "巨头博弈·双人对决",
+        "count": 9,
+        "percentage": 9
+      },
+      {
+        "id": "T03",
+        "name": "资本风暴·群像牌桌",
+        "count": 10,
+        "percentage": 10
+      },
+      {
+        "id": "T04",
+        "name": "金融暴雷·警示红黑",
+        "count": 8,
+        "percentage": 8
+      },
+      {
+        "id": "T05",
+        "name": "赛博科技·霓虹HUD",
+        "count": 10,
+        "percentage": 10
+      },
+      {
+        "id": "T06",
+        "name": "商业揭秘·悬疑暗影",
+        "count": 8,
+        "percentage": 8
+      },
+      {
+        "id": "T07",
+        "name": "江湖吃瓜·豪放书法",
+        "count": 5,
+        "percentage": 5
+      },
+      {
+        "id": "T08",
+        "name": "财富消费·高明度蓝天",
+        "count": 9,
+        "percentage": 9
+      },
+      {
+        "id": "T09",
+        "name": "趣味热梗·暖黄波普",
+        "count": 9,
+        "percentage": 9
+      },
+      {
+        "id": "T10",
+        "name": "品牌深扒·单色聚焦",
+        "count": 6,
+        "percentage": 6
+      },
+      {
+        "id": "T11",
+        "name": "实地探访·现场纪实",
+        "count": 10,
+        "percentage": 10
+      },
+      {
+        "id": "T12",
+        "name": "大咖对谈·专栏品牌卡",
+        "count": 4,
+        "percentage": 4
+      }
+    ],
+    "top15": [
+      {
+        "rank": 3,
+        "likesText": "151.1万",
+        "likesNum": 1511000,
+        "cleanTitle": "王健林现在怎么样了? 万达什么情况?",
+        "assignedTemplate": "T02",
+        "templateName": "巨头博弈·双人对决"
+      },
+      {
+        "rank": 24,
+        "likesText": "121.2万",
+        "likesNum": 1212000,
+        "cleanTitle": "我来接受中国朋友们的挑战啦！ Hi中国的朋友们，这是我首次和中国博主们一起拍视频！但是跟以往不同的是，这次是我来接受你们的中式挑战！惩罚再次升级，千万不要错过本期视频！😂",
+        "assignedTemplate": "T09",
+        "templateName": "趣味热梗·暖黄波普"
+      },
+      {
+        "rank": 1,
+        "likesText": "97.2万",
+        "likesNum": 972000,
+        "cleanTitle": "全球怎么同时陷入国债危机了？",
+        "assignedTemplate": "T01",
+        "templateName": "宏观危机·暗金大片"
+      },
+      {
+        "rank": 92,
+        "likesText": "73.5万",
+        "likesNum": 735000,
+        "cleanTitle": "【抖音独家】地下58米，我钻进了全球最长海底高铁隧道...",
+        "assignedTemplate": "T11",
+        "templateName": "实地探访·现场纪实"
+      },
+      {
+        "rank": 2,
+        "likesText": "67.7万",
+        "likesNum": 677000,
+        "cleanTitle": "你需要多少钱，才能财富自由？",
+        "assignedTemplate": "T08",
+        "templateName": "财富消费·高明度蓝天"
+      },
+      {
+        "rank": 89,
+        "likesText": "59.2万",
+        "likesNum": 592000,
+        "cleanTitle": "【年度总结】一口气了解过去一年的全球经济｜关税战新格局",
+        "assignedTemplate": "T01",
+        "templateName": "宏观危机·暗金大片"
+      },
+      {
+        "rank": 17,
+        "likesText": "54.1万",
+        "likesNum": 541000,
+        "cleanTitle": "史上最大现金收购案 富二代如何正确拼爹",
+        "assignedTemplate": "T06",
+        "templateName": "商业揭秘·悬疑暗影"
+      },
+      {
+        "rank": 60,
+        "likesText": "52.9万",
+        "likesNum": 529000,
+        "cleanTitle": "【抖音独家】探秘海底6000米天然气田，我发现....",
+        "assignedTemplate": "T11",
+        "templateName": "实地探访·现场纪实"
+      },
+      {
+        "rank": 10,
+        "likesText": "47.9万",
+        "likesNum": 479000,
+        "cleanTitle": "我闯进了东南亚一个神秘的园区...",
+        "assignedTemplate": "T06",
+        "templateName": "商业揭秘·悬疑暗影"
+      },
+      {
+        "rank": 34,
+        "likesText": "46.7万",
+        "likesNum": 467000,
+        "cleanTitle": "华尔街大战迪士尼，看来资本的世界真的没有童话…",
+        "assignedTemplate": "T06",
+        "templateName": "商业揭秘·悬疑暗影"
+      },
+      {
+        "rank": 6,
+        "likesText": "40.9万",
+        "likesNum": 409000,
+        "cleanTitle": "全民红果时代，字节又在下一盘什么棋…",
+        "assignedTemplate": "T09",
+        "templateName": "趣味热梗·暖黄波普"
+      },
+      {
+        "rank": 28,
+        "likesText": "37.7万",
+        "likesNum": 377000,
+        "cleanTitle": "Deepseek突然连融两轮500亿，梁文锋到底想干嘛？",
+        "assignedTemplate": "T02",
+        "templateName": "巨头博弈·双人对决"
+      },
+      {
+        "rank": 76,
+        "likesText": "36.1万",
+        "likesNum": 361000,
+        "cleanTitle": "跑到米兰冬奥后台，我发现了…",
+        "assignedTemplate": "T11",
+        "templateName": "实地探访·现场纪实"
+      },
+      {
+        "rank": 14,
+        "likesText": "35.9万",
+        "likesNum": 359000,
+        "cleanTitle": "我们常说的\"免税\"，到底免的什么税？",
+        "assignedTemplate": "T08",
+        "templateName": "财富消费·高明度蓝天"
+      },
+      {
+        "rank": 23,
+        "likesText": "35.9万",
+        "likesNum": 359000,
+        "cleanTitle": "你的旧手机，越来越值钱了？",
+        "assignedTemplate": "T09",
+        "templateName": "趣味热梗·暖黄波普"
+      }
+    ]
+  },
+  "items": [
+    {
+      "rank": 1,
+      "isPinned": true,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "97.2万",
+      "likesNum": 972000,
+      "cleanTitle": "全球怎么同时陷入国债危机了？",
+      "rawTitle": "全球怎么同时陷入国债危机了？ #真财实学计划 #零距离看懂财经 #抖音精选",
+      "hashtags": [
+        "真财实学计划",
+        "零距离看懂财经",
+        "抖音精选"
+      ],
+      "videoUrl": "/video/7715349793358335251",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/3ca164ae2b0d410c98122a5b73a97069~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=szO2pNfab81Rp8q0gUG3wdVBatA%3D",
+      "assignedTemplate": "T01"
+    },
+    {
+      "rank": 2,
+      "isPinned": true,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "67.7万",
+      "likesNum": 677000,
+      "cleanTitle": "你需要多少钱，才能财富自由？",
+      "rawTitle": "你需要多少钱，才能财富自由？ #财富自由#真财实学计划#零距离看懂财经",
+      "hashtags": [
+        "财富自由",
+        "真财实学计划",
+        "零距离看懂财经"
+      ],
+      "videoUrl": "/video/7700132354437745954",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/816a9fb818a1463386b45fb2ef74d478~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=17U5QB%2B%2FYbxCgxUWFBndHfDMj7A%3D",
+      "assignedTemplate": "T08"
+    },
+    {
+      "rank": 3,
+      "isPinned": true,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "151.1万",
+      "likesNum": 1511000,
+      "cleanTitle": "王健林现在怎么样了? 万达什么情况?",
+      "rawTitle": "王健林现在怎么样了? 万达什么情况? #真财实学计划 #万达 #王健林 #抖音创作者大会",
+      "hashtags": [
+        "真财实学计划",
+        "万达",
+        "王健林",
+        "抖音创作者大会"
+      ],
+      "videoUrl": "/video/7672313492216548651",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/ed41a869ca0b47c892e8d916e2063978~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=slAaBcKZ3c91oiYaYinklwacnfs%3D",
+      "assignedTemplate": "T02"
+    },
+    {
+      "rank": 4,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "9.1万",
+      "likesNum": 91000,
+      "cleanTitle": "全球陷入国债危机，各国政府怎么救？",
+      "rawTitle": "全球陷入国债危机，各国政府怎么救？ #真财实学计划#零距离看懂财经#抖音精选",
+      "hashtags": [
+        "真财实学计划",
+        "零距离看懂财经",
+        "抖音精选"
+      ],
+      "videoUrl": "/video/7719075869280554276",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/cbe7b5847d9d45c8bdeb53c41767dfa4~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=3QAHmJwZVnPmk6sV8OySdrd38ig%3D",
+      "assignedTemplate": "T01"
+    },
+    {
+      "rank": 5,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "21.6万",
+      "likesNum": 216000,
+      "cleanTitle": "英伟达，到底怎么回事？",
+      "rawTitle": "英伟达，到底怎么回事？ #真财实学计划#零距离看懂财经#英伟达#黄仁勋#抖音精选",
+      "hashtags": [
+        "真财实学计划",
+        "零距离看懂财经",
+        "英伟达",
+        "黄仁勋",
+        "抖音精选"
+      ],
+      "videoUrl": "/video/7716499590333123878",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/37f076513f964dd09578383d3ae72c08~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=q0vNn9qIh80HsRQkAKsPb%2F0rVH0%3D",
+      "assignedTemplate": "T02"
+    },
+    {
+      "rank": 6,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "40.9万",
+      "likesNum": 409000,
+      "cleanTitle": "全民红果时代，字节又在下一盘什么棋…",
+      "rawTitle": "全民红果时代，字节又在下一盘什么棋… #红果#短剧#即梦AI#即梦积分延期卡#即梦动效工作室",
+      "hashtags": [
+        "红果",
+        "短剧",
+        "即梦AI",
+        "即梦积分延期卡",
+        "即梦动效工作室"
+      ],
+      "videoUrl": "/video/7713036967931333903",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/83226affb3b840e9ae3cdffdff3947c5~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=SH9WeoJ9oXGpK8Z5nZ9wrVSeG1k%3D",
+      "assignedTemplate": "T09"
+    },
+    {
+      "rank": 7,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "7.0万",
+      "likesNum": 70000,
+      "cleanTitle": "国产医疗设备，怎么样了？",
+      "rawTitle": "国产医疗设备，怎么样了？ #科技#高端智造#健康#燃起来了大国重器",
+      "hashtags": [
+        "科技",
+        "高端智造",
+        "健康",
+        "燃起来了大国重器"
+      ],
+      "videoUrl": "/video/7711958558664887603",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/481ad1d8c807438a960526e08789e669~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=Cgi4%2BXiNx0qA3IoBplPE1x3uMrM%3D",
+      "assignedTemplate": "T05"
+    },
+    {
+      "rank": 8,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "19.9万",
+      "likesNum": 199000,
+      "cleanTitle": "\"小县城\"靠AI拿到\"大结果\"，它凭什么？",
+      "rawTitle": "\"小县城\"靠AI拿到\"大结果\"，它凭什么？ #AI#算力#乌兰察布#全球100个产业揭秘",
+      "hashtags": [
+        "AI",
+        "算力",
+        "乌兰察布",
+        "全球100个产业揭秘"
+      ],
+      "videoUrl": "/video/7711195138747338035",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/0767e98bc3974ddebea9de66a0f3ee64~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=7bPcZ8rubC6%2B8yehJqWWAwmtHYQ%3D",
+      "assignedTemplate": "T08"
+    },
+    {
+      "rank": 9,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "18.7万",
+      "likesNum": 187000,
+      "cleanTitle": "现在的00后，都已经开始这么工作了？！",
+      "rawTitle": "现在的00后，都已经开始这么工作了？！ #vibecoding#编程",
+      "hashtags": [
+        "vibecoding",
+        "编程"
+      ],
+      "videoUrl": "/video/7708612874351987994",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/c570a8507838400682d68f2793bf1121~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=o5ExaroD2EjvFkk2BObar8Ns9jA%3D",
+      "assignedTemplate": "T05"
+    },
+    {
+      "rank": 10,
+      "isPinned": false,
+      "isCoCreated": true,
+      "isNote": false,
+      "likesText": "47.9万",
+      "likesNum": 479000,
+      "cleanTitle": "我闯进了东南亚一个神秘的园区...",
+      "rawTitle": "我闯进了东南亚一个神秘的园区... #燃起来了大国重器#奋进十五五#抖音精选app#创作阶梯计划#燃起来了奇迹深圳",
+      "hashtags": [
+        "燃起来了大国重器",
+        "奋进十五五",
+        "抖音精选app",
+        "创作阶梯计划",
+        "燃起来了奇迹深圳"
+      ],
+      "videoUrl": "/video/7707606110403956019",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/0a9ddbb041f04dc98ee82c3622447265~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=VtQXnAU8Nx5OtsRIANSMnIEpgDU%3D",
+      "assignedTemplate": "T06"
+    },
+    {
+      "rank": 11,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "14.7万",
+      "likesNum": 147000,
+      "cleanTitle": "510万就玩几分钟，大佬们疯狂砸钱到底图啥？",
+      "rawTitle": "510万就玩几分钟，大佬们疯狂砸钱到底图啥？ #火箭#商业航天#真财实学计划#欧莱雅男士淡纹套装#欧莱雅男士",
+      "hashtags": [
+        "火箭",
+        "商业航天",
+        "真财实学计划",
+        "欧莱雅男士淡纹套装",
+        "欧莱雅男士"
+      ],
+      "videoUrl": "/video/7704643609869585706",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/55731e23dcc2479fab63975a6e098157~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=KijWGD7JhIM9Jm61red2URgxJv4%3D",
+      "assignedTemplate": "T01"
+    },
+    {
+      "rank": 12,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "20.9万",
+      "likesNum": 209000,
+      "cleanTitle": "从影视飓风那侥幸赢得10万奖金，给粉丝们抽了10根金条~~",
+      "rawTitle": "从影视飓风那侥幸赢得10万奖金，给粉丝们抽了10根金条~~",
+      "hashtags": [],
+      "videoUrl": "/video/7704878567586352420",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/705b2975484245ada3e8962332238d73~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=4g5CbgqSz1q47Mpo95kjWvigfao%3D",
+      "assignedTemplate": "T09"
+    },
+    {
+      "rank": 13,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "17.6万",
+      "likesNum": 176000,
+      "cleanTitle": "最亏钱的车，为什么活了30年...？",
+      "rawTitle": "最亏钱的车，为什么活了30年...？ #真财实学计划#零距离看懂财经#smart",
+      "hashtags": [
+        "真财实学计划",
+        "零距离看懂财经",
+        "smart"
+      ],
+      "videoUrl": "/video/7704566463461461289",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/f180df46287a455c817d77a771419c0b~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=fj08p8nMTbu0EmWE7tSV04Ahkdg%3D",
+      "assignedTemplate": "T05"
+    },
+    {
+      "rank": 14,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "35.9万",
+      "likesNum": 359000,
+      "cleanTitle": "我们常说的\"免税\"，到底免的什么税？",
+      "rawTitle": "我们常说的\"免税\"，到底免的什么税？ #免税  #关税  #进口",
+      "hashtags": [
+        "免税",
+        "关税",
+        "进口"
+      ],
+      "videoUrl": "/video/7701959338339880211",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/3495e005397a4057aa0dd832c2fa24a2~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=CXyBbOR5nH9d%2B%2F61SXLh6uU%2F04k%3D",
+      "assignedTemplate": "T08"
+    },
+    {
+      "rank": 15,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "11.0万",
+      "likesNum": 110000,
+      "cleanTitle": "从夯到\"拉\"，Hyrox背后的资本游戏...",
+      "rawTitle": "从夯到\"拉\"，Hyrox背后的资本游戏... #真财实学计划#零距离看懂财经#hyrox",
+      "hashtags": [
+        "真财实学计划",
+        "零距离看懂财经",
+        "hyrox"
+      ],
+      "videoUrl": "/video/7698360820694060328",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/3ec8ed42e7384ddfa9afcb50fa3dbc17~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=%2FhP2us86HR%2FbQ2DlKkHYVDjKsNo%3D",
+      "assignedTemplate": "T03"
+    },
+    {
+      "rank": 16,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "6.9万",
+      "likesNum": 69000,
+      "cleanTitle": "小Lin的第二本书来啦~ 这本《钱图》祝你有前途又有钱途！",
+      "rawTitle": "小Lin的第二本书来啦~ 这本《钱图》祝你有前途又有钱途！ #新书出版#钱图",
+      "hashtags": [
+        "新书出版",
+        "钱图"
+      ],
+      "videoUrl": "/video/7696784810194504995",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/fefa2455cf7a4a999ee728f9fe246d91~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=vAzmTyCiV8uABTrJCjkY7L%2BuR9s%3D",
+      "assignedTemplate": "T09"
+    },
+    {
+      "rank": 17,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "54.1万",
+      "likesNum": 541000,
+      "cleanTitle": "史上最大现金收购案 富二代如何正确拼爹",
+      "rawTitle": "史上最大现金收购案 富二代如何正确拼爹 #真财实学计划  #零距离看懂财经 #华纳",
+      "hashtags": [
+        "真财实学计划",
+        "零距离看懂财经",
+        "华纳"
+      ],
+      "videoUrl": "/video/7694586117093444890",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/10150c6a20c54a75a6f60185cdeff54c~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=m7QnpVQB9vA2wPtxrFjzP5uhgVw%3D",
+      "assignedTemplate": "T06"
+    },
+    {
+      "rank": 18,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "14.7万",
+      "likesNum": 147000,
+      "cleanTitle": "我去法国公爵家主持了一场发布会",
+      "rawTitle": "我去法国公爵家主持了一场发布会 #vlog#真财实学计划 #AIVAME7全球首秀#巴黎时装周#AI汽车",
+      "hashtags": [
+        "vlog",
+        "真财实学计划",
+        "AIVAME7全球首秀",
+        "巴黎时装周",
+        "AI汽车"
+      ],
+      "videoUrl": "/video/7691233779049975078",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/b1d2f31963804510b85a6af83293b913~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=S6mxGBp7CD0rteRqapH%2BCUnhGcQ%3D",
+      "assignedTemplate": "T11"
+    },
+    {
+      "rank": 19,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "13.8万",
+      "likesNum": 138000,
+      "cleanTitle": "黄金今年跌跌撞撞... 为什么打仗了黄金不涨反跌？",
+      "rawTitle": "黄金今年跌跌撞撞... 为什么打仗了黄金不涨反跌？ #真财实学计划#零距离看懂财经#黄金",
+      "hashtags": [
+        "真财实学计划",
+        "零距离看懂财经",
+        "黄金"
+      ],
+      "videoUrl": "/video/7689479084992253225",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/ff0ca4d211ca4d60b068986dcdcc77d2~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=P25swpzzeyy2oY4LYd44X7F2DFc%3D",
+      "assignedTemplate": "T04"
+    },
+    {
+      "rank": 20,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "8.1万",
+      "likesNum": 81000,
+      "cleanTitle": "科技大战，打到鼻梁上了？",
+      "rawTitle": "科技大战，打到鼻梁上了？ #AI #AI眼镜",
+      "hashtags": [
+        "AI",
+        "AI眼镜"
+      ],
+      "videoUrl": "/video/7688201595577797926",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/9a3a7cf03bdb4ad79f0c2441141a1b08~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=oPBdD%2FblscQN%2F2nlzS6w1EJ3A00%3D",
+      "assignedTemplate": "T03"
+    },
+    {
+      "rank": 21,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "32.8万",
+      "likesNum": 328000,
+      "cleanTitle": "【硬核】俄乌打了四年多，到底谁在买单？",
+      "rawTitle": "【硬核】俄乌打了四年多，到底谁在买单？ #真财实学计划  #零距离看懂财经 #俄罗斯",
+      "hashtags": [
+        "真财实学计划",
+        "零距离看懂财经",
+        "俄罗斯"
+      ],
+      "videoUrl": "/video/7687819237229939983",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/842dd9097ee0449499043668d037bd4e~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=zQ6FqtQw9P59PjiJzkPIa0qnH60%3D",
+      "assignedTemplate": "T02"
+    },
+    {
+      "rank": 22,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "5.5万",
+      "likesNum": 55000,
+      "cleanTitle": "把热量\"扔进宇宙\"，这是什么黑科技？",
+      "rawTitle": "把热量\"扔进宇宙\"，这是什么黑科技？ #辐射致冷 #立邦",
+      "hashtags": [
+        "辐射致冷",
+        "立邦"
+      ],
+      "videoUrl": "/video/7687476518003526966",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/8538685a44f043d8aef7278faae99803~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=nv0PVngoRzIU0RjiowpPtI1vUqI%3D",
+      "assignedTemplate": "T05"
+    },
+    {
+      "rank": 23,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "35.9万",
+      "likesNum": 359000,
+      "cleanTitle": "你的旧手机，越来越值钱了？",
+      "rawTitle": "你的旧手机，越来越值钱了？ #旧手机  #京东苹果以旧换新更便宜 #爱回收",
+      "hashtags": [
+        "旧手机",
+        "京东苹果以旧换新更便宜",
+        "爱回收"
+      ],
+      "videoUrl": "/video/7686345802621996339",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/39328000d3074140863e36f6b434dfc4~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=aeVEzBezW2fUlepyMeKYkaivo2A%3D",
+      "assignedTemplate": "T09"
+    },
+    {
+      "rank": 24,
+      "isPinned": false,
+      "isCoCreated": true,
+      "isNote": false,
+      "likesText": "121.2万",
+      "likesNum": 1212000,
+      "cleanTitle": "我来接受中国朋友们的挑战啦！ Hi中国的朋友们，这是我首次和中国博主们一起拍视频！但是跟以往不同的是，这次是我来接受你们的中式挑战！惩罚再次升级，千万不要错过本期视频！😂",
+      "rawTitle": "我来接受中国朋友们的挑战啦！ Hi中国的朋友们，这是我首次和中国博主们一起拍视频！但是跟以往不同的是，这次是我来接受你们的中式挑战！惩罚再次升级，千万不要错过本期视频！😂 #野兽先生的精选团建局  #超能演剧场2026  #创作阶梯计划  #抖音精选app",
+      "hashtags": [
+        "野兽先生的精选团建局",
+        "超能演剧场2026",
+        "创作阶梯计划",
+        "抖音精选app"
+      ],
+      "videoUrl": "/video/7683791890935827718",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/b11c43b4a2eb4649907ee804579ac79d~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=DTdubINKndgU3leT2P7XCdWPoBU%3D",
+      "assignedTemplate": "T09"
+    },
+    {
+      "rank": 25,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "17.2万",
+      "likesNum": 172000,
+      "cleanTitle": "第一次参加Apple发布会，我都经历了什么...",
+      "rawTitle": "第一次参加Apple发布会，我都经历了什么...",
+      "hashtags": [],
+      "videoUrl": "/video/7684053557896645888",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/763a4178e7834b919cb49c873ff9e9f7~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=5uob4Y%2F1HV2WS2T24OrY%2FtYaMLw%3D",
+      "assignedTemplate": "T11"
+    },
+    {
+      "rank": 26,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "5.0万",
+      "likesNum": 50000,
+      "cleanTitle": "特朗普关税被判违法，这一整年白忙了? 现在关税什么情况?",
+      "rawTitle": "特朗普关税被判违法，这一整年白忙了? 现在关税什么情况? @元祖食品GANSO#关税#零距离看懂财经#冰凉好个秋元祖雪月饼#一口雪月饼40余载团圆味",
+      "hashtags": [
+        "关税",
+        "零距离看懂财经",
+        "冰凉好个秋元祖雪月饼",
+        "一口雪月饼40余载团圆味"
+      ],
+      "videoUrl": "/video/7682725299976441142",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/06916628642947a58bdbc848cf1ee87b~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=gsCPnMsTry9Qp2AGEpWOwqw1MA4%3D",
+      "assignedTemplate": "T04"
+    },
+    {
+      "rank": 27,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "5.1万",
+      "likesNum": 51000,
+      "cleanTitle": "真正干活的机器人，到底都在干嘛？",
+      "rawTitle": "真正干活的机器人，到底都在干嘛？ #机器人 #AI",
+      "hashtags": [
+        "机器人",
+        "AI"
+      ],
+      "videoUrl": "/video/7683010915217739027",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/77503d09e7704c758980cf93f9431ce2~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=sVXNxRRaHK0uqWNBM71pySGy2uc%3D",
+      "assignedTemplate": "T05"
+    },
+    {
+      "rank": 28,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "37.7万",
+      "likesNum": 377000,
+      "cleanTitle": "Deepseek突然连融两轮500亿，梁文锋到底想干嘛？",
+      "rawTitle": "Deepseek突然连融两轮500亿，梁文锋到底想干嘛？ #抖音创作者大会#零距离看懂财经#DeepSeek#梁文锋",
+      "hashtags": [
+        "抖音创作者大会",
+        "零距离看懂财经",
+        "DeepSeek",
+        "梁文锋"
+      ],
+      "videoUrl": "/video/7680801661580741926",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/f027e0a743fd4deba17fd1c182f50a1c~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=Fq%2FqBTlAHCLrunVuvUMIFWZEllE%3D",
+      "assignedTemplate": "T02"
+    },
+    {
+      "rank": 29,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "8.6万",
+      "likesNum": 86000,
+      "cleanTitle": "沙特2030愿景，现在怎么样了？",
+      "rawTitle": "沙特2030愿景，现在怎么样了？ #沙特阿美#低碳强度原油#沙特#石油",
+      "hashtags": [
+        "沙特阿美",
+        "低碳强度原油",
+        "沙特",
+        "石油"
+      ],
+      "videoUrl": "/video/7680467510671576370",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/0a57fbd73de141ec810876dc95a64ab6~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=kBIDdt4eUat3aXC1WmtNjdx0bao%3D",
+      "assignedTemplate": "T01"
+    },
+    {
+      "rank": 30,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "18.4万",
+      "likesNum": 184000,
+      "cleanTitle": "日元创40年新低，美国突然出手，怎么回事儿？",
+      "rawTitle": "日元创40年新低，美国突然出手，怎么回事儿？ #日元#抖音创作者大会#真财实学计划 #零距离看懂财经",
+      "hashtags": [
+        "日元",
+        "抖音创作者大会",
+        "真财实学计划",
+        "零距离看懂财经"
+      ],
+      "videoUrl": "/video/7678969660380843304",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/b2038884ce58496a8e6790fdefff0464~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=HFhdIV209XFGEv2T6qE%2BAH0ZW7s%3D",
+      "assignedTemplate": "T04"
+    },
+    {
+      "rank": 31,
+      "isPinned": false,
+      "isCoCreated": true,
+      "isNote": false,
+      "likesText": "30.5万",
+      "likesNum": 305000,
+      "cleanTitle": "韩股腰斩崩盘，背后的\"推手\"是…？",
+      "rawTitle": "韩股腰斩崩盘，背后的\"推手\"是…？ #韩国股市#TraeWork",
+      "hashtags": [
+        "韩国股市",
+        "TraeWork"
+      ],
+      "videoUrl": "/video/7675746980802383145",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/599c8a09a0864de3a01794ff7ab3db9b~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=4ZF283hISAs3JS0xCU5ujR8Ztnc%3D",
+      "assignedTemplate": "T04"
+    },
+    {
+      "rank": 32,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "20.9万",
+      "likesNum": 209000,
+      "cleanTitle": "明星富豪们的婚前协议，到底都签了啥？",
+      "rawTitle": "明星富豪们的婚前协议，到底都签了啥？ #真财实学计划#零距离看懂财经#抖音创作者大会 #taylorswift",
+      "hashtags": [
+        "真财实学计划",
+        "零距离看懂财经",
+        "抖音创作者大会",
+        "taylorswift"
+      ],
+      "videoUrl": "/video/7674833800311885094",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/505248bf0d7e484c84750b8ce49a357a~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=KVbF0zu9EFD0fPPwVMomgCihs3g%3D",
+      "assignedTemplate": "T03"
+    },
+    {
+      "rank": 33,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "27.8万",
+      "likesNum": 278000,
+      "cleanTitle": "养猫一年花1500亿，年轻人怎么想的？",
+      "rawTitle": "养猫一年花1500亿，年轻人怎么想的？ #渴望猫粮#渴望狗粮#抖音商城超级品牌日#没有猫咪地球不会转",
+      "hashtags": [
+        "渴望猫粮",
+        "渴望狗粮",
+        "抖音商城超级品牌日",
+        "没有猫咪地球不会转"
+      ],
+      "videoUrl": "/video/7674134024641727787",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/f8d160c22e344babae1c37d38d5f5126~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=loPGPwBGoJllXtHrF3eaTdv5Z4Y%3D",
+      "assignedTemplate": "T09"
+    },
+    {
+      "rank": 34,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "46.7万",
+      "likesNum": 467000,
+      "cleanTitle": "华尔街大战迪士尼，看来资本的世界真的没有童话…",
+      "rawTitle": "华尔街大战迪士尼，看来资本的世界真的没有童话… #真财实学计划 #零距离看懂财经 #迪士尼  #华尔街",
+      "hashtags": [
+        "真财实学计划",
+        "零距离看懂财经",
+        "迪士尼",
+        "华尔街"
+      ],
+      "videoUrl": "/video/7667800493925600518",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/adae75068baa417fb3f1fc85d27fe7f6~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=EVO6l6eV43%2BRZ400ivwx3wwOkhU%3D",
+      "assignedTemplate": "T06"
+    },
+    {
+      "rank": 35,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "25.4万",
+      "likesNum": 254000,
+      "cleanTitle": "特朗普收入曝光，一年狂揽XX亿，竟然是靠…",
+      "rawTitle": "特朗普收入曝光，一年狂揽XX亿，竟然是靠… #真财实学计划#零距离看懂财经#特朗普",
+      "hashtags": [
+        "真财实学计划",
+        "零距离看懂财经",
+        "特朗普"
+      ],
+      "videoUrl": "/video/7665673237698743593",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/98c640a56c8244d39191c359dc67cf2a~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=u15TJG4h%2Beaw2ErXxasX1DpGbsM%3D",
+      "assignedTemplate": "T02"
+    },
+    {
+      "rank": 36,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "14.7万",
+      "likesNum": 147000,
+      "cleanTitle": "大家看的是比赛，FIFA看的是生意",
+      "rawTitle": "大家看的是比赛，FIFA看的是生意 #世界杯花式看球指南#真财实学计划#零距离看懂财经#世界杯",
+      "hashtags": [
+        "世界杯花式看球指南",
+        "真财实学计划",
+        "零距离看懂财经",
+        "世界杯"
+      ],
+      "videoUrl": "/video/7664748624454192393",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/f95828ce6acd47d7a0809caa71a8f8ad~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=x7Kcm87pHmOn%2BQzW9SSHUeCctJ8%3D",
+      "assignedTemplate": "T08"
+    },
+    {
+      "rank": 37,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "30.1万",
+      "likesNum": 301000,
+      "cleanTitle": "电，怎么卡住了AI的脖子？",
+      "rawTitle": "电，怎么卡住了AI的脖子？ #AI#电力#ABB#EngineeredtoOutrun#工诚臻远",
+      "hashtags": [
+        "AI",
+        "电力",
+        "ABB",
+        "EngineeredtoOutrun",
+        "工诚臻远"
+      ],
+      "videoUrl": "/video/7660817965343870248",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/b14dcd26d51f47c59ca884f6454c6b95~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=WI%2BlmO%2F7xG59mmwu0uIGb3e8Tes%3D",
+      "assignedTemplate": "T04"
+    },
+    {
+      "rank": 38,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "16.2万",
+      "likesNum": 162000,
+      "cleanTitle": "港股自动驾驶or物理AI IPO？揭开了它赚钱的商业机密.. .",
+      "rawTitle": "港股自动驾驶or物理AI IPO？揭开了它赚钱的商业机密.. .#自动驾驶",
+      "hashtags": [
+        "自动驾驶"
+      ],
+      "videoUrl": "/video/7660177158400216347",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/5f28b125808d4903995d9da4aad5ee62~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=e8esu%2Bjf5mJIBSKmVohFTgPJy0g%3D",
+      "assignedTemplate": "T05"
+    },
+    {
+      "rank": 39,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "7.7万",
+      "likesNum": 77000,
+      "cleanTitle": "美国AI资本牌桌上的斗争，你觉得我这么说合理吗？",
+      "rawTitle": "美国AI资本牌桌上的斗争，你觉得我这么说合理吗？ #真财实学计划#零距离看懂财经#AI",
+      "hashtags": [
+        "真财实学计划",
+        "零距离看懂财经",
+        "AI"
+      ],
+      "videoUrl": "/video/7659728419487337747",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/07d49fc560b9455ab0755f051bc35860~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=ybNPrSbmOzwRzOP9QsftUbaX%2FOc%3D",
+      "assignedTemplate": "T03"
+    },
+    {
+      "rank": 40,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "16.4万",
+      "likesNum": 164000,
+      "cleanTitle": "顶级球星，原来是这么赚钱的...",
+      "rawTitle": "顶级球星，原来是这么赚钱的... #世界杯花式看球指南 #真财实学计划#零距离看懂财经#世界杯",
+      "hashtags": [
+        "世界杯花式看球指南",
+        "真财实学计划",
+        "零距离看懂财经",
+        "世界杯"
+      ],
+      "videoUrl": "/video/7659248751990656306",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/697de43fbfbb4b03ba32623077557e3e~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=ywib6HWzkFGoA9%2B%2BisNvGxYA2Bo%3D",
+      "assignedTemplate": "T03"
+    },
+    {
+      "rank": 41,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "6.6万",
+      "likesNum": 66000,
+      "cleanTitle": "这届世界杯的隐藏黑马，原来是...?",
+      "rawTitle": "这届世界杯的隐藏黑马，原来是...? #世界杯 #滴滴",
+      "hashtags": [
+        "世界杯",
+        "滴滴"
+      ],
+      "videoUrl": "/video/7658150885339565321",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/7d5bac0e8a1d4eb5932c9704adf5ae89~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=GX%2BWBn%2FKYhLfqrFR6FXH5IlzRoM%3D",
+      "assignedTemplate": "T08"
+    },
+    {
+      "rank": 42,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "14.7万",
+      "likesNum": 147000,
+      "cleanTitle": "AI巨头们之间的资本混战，到底是个什么情况？",
+      "rawTitle": "AI巨头们之间的资本混战，到底是个什么情况？ #真财实学计划 #零距离看懂财经 #AI",
+      "hashtags": [
+        "真财实学计划",
+        "零距离看懂财经",
+        "AI"
+      ],
+      "videoUrl": "/video/7657395802351979803",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/001bb972de764567b5646e1565e69870~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=1%2FUrYGxA6ExTS%2BLi74q%2FTH0RkDY%3D",
+      "assignedTemplate": "T03"
+    },
+    {
+      "rank": 43,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "15.6万",
+      "likesNum": 156000,
+      "cleanTitle": "在自家的百亿企业上班，是一种什么样的体验？",
+      "rawTitle": "在自家的百亿企业上班，是一种什么样的体验？ #对谈#特步#索康尼",
+      "hashtags": [
+        "对谈",
+        "特步",
+        "索康尼"
+      ],
+      "videoUrl": "/video/7657092804652371242",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/431c22815fde47e7b6226c4d0f31b292~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=6pR%2FCK%2BRpJjjtdBDjNHlpxc5nC8%3D",
+      "assignedTemplate": "T12"
+    },
+    {
+      "rank": 44,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "19.0万",
+      "likesNum": 190000,
+      "cleanTitle": "大佬变老赖，60万都拿不出来，华谊兄弟怎么了？",
+      "rawTitle": "大佬变老赖，60万都拿不出来，华谊兄弟怎么了？ #真财实学计划#零距离看懂财经 #华谊",
+      "hashtags": [
+        "真财实学计划",
+        "零距离看懂财经",
+        "华谊"
+      ],
+      "videoUrl": "/video/7653300567527197987",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/969fe7dc367546c6acc56e46b1bfe6ed~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=IwK2MM29RpvYHruh%2B1LOAIPpf00%3D",
+      "assignedTemplate": "T07"
+    },
+    {
+      "rank": 45,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "5.5万",
+      "likesNum": 55000,
+      "cleanTitle": "2026了，鸿蒙到底走到哪了？",
+      "rawTitle": "2026了，鸿蒙到底走到哪了？ #HDC2026  #华为开发者大会2026",
+      "hashtags": [
+        "HDC2026",
+        "华为开发者大会2026"
+      ],
+      "videoUrl": "/video/7652635899850755366",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/28fbfb3964f64f6482b9ed3ae96b6e74~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=oCSWwFSeH3dk%2B71C066DAgX54Lo%3D",
+      "assignedTemplate": "T05"
+    },
+    {
+      "rank": 46,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "14.3万",
+      "likesNum": 143000,
+      "cleanTitle": "为什么洗衣粉越来越少？",
+      "rawTitle": "为什么洗衣粉越来越少？ #洗衣粉#洗衣液#汰渍洗衣免搓粉#碧浪洗衣免搓粉#为什么洗衣粉越来越少",
+      "hashtags": [
+        "洗衣粉",
+        "洗衣液",
+        "汰渍洗衣免搓粉",
+        "碧浪洗衣免搓粉",
+        "为什么洗衣粉越来越少"
+      ],
+      "videoUrl": "/video/7652730305270385920",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/b3cc8c28dc8242b0bfab2128b24d9ec2~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=P%2B6So3mJToCrYbCHvixlp%2FoOpI4%3D",
+      "assignedTemplate": "T08"
+    },
+    {
+      "rank": 47,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "7.2万",
+      "likesNum": 72000,
+      "cleanTitle": "SpaceX上市背后，马斯克为了守住控制权，他竟然... （震惊）",
+      "rawTitle": "SpaceX上市背后，马斯克为了守住控制权，他竟然... （震惊）#真财实学计划  #零距离看懂财 #马斯克#SpaceX",
+      "hashtags": [
+        "真财实学计划",
+        "零距离看懂财",
+        "马斯克",
+        "SpaceX"
+      ],
+      "videoUrl": "/video/7651930379812670770",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/69774725da0348cda5ba7af143063689~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=Q4dZfXh9Y5dNx4ZezhnGpBGiC34%3D",
+      "assignedTemplate": "T02"
+    },
+    {
+      "rank": 48,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "20.0万",
+      "likesNum": 200000,
+      "cleanTitle": "SpaceX上市，背后在玩什么资本游戏?",
+      "rawTitle": "SpaceX上市，背后在玩什么资本游戏? #真财实学计划  #零距离看懂财经 #SpaceX #马斯克",
+      "hashtags": [
+        "真财实学计划",
+        "零距离看懂财经",
+        "SpaceX",
+        "马斯克"
+      ],
+      "videoUrl": "/video/7650453175333342470",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/57f59c17c2614402958d295e43c51d80~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=etDEA2n9pjKbOaj7loveoOIeHQ8%3D",
+      "assignedTemplate": "T01"
+    },
+    {
+      "rank": 49,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "9.3万",
+      "likesNum": 93000,
+      "cleanTitle": "AI短剧野蛮疯长，谁吃到了这波红利？抢了谁的饭碗？",
+      "rawTitle": "AI短剧野蛮疯长，谁吃到了这波红利？抢了谁的饭碗？ #商业分析#小云雀AI#小云雀短剧Agent2全面升级",
+      "hashtags": [
+        "商业分析",
+        "小云雀AI",
+        "小云雀短剧Agent2全面升级"
+      ],
+      "videoUrl": "/video/7644774425983864070",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/385fb210e5f5414aa465f2b4ace3a65a~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=LEhIwHeRjtvtl6LoABYmzhLr6FI%3D",
+      "assignedTemplate": "T03"
+    },
+    {
+      "rank": 50,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "20.2万",
+      "likesNum": 202000,
+      "cleanTitle": "内存暴涨，谁在哭？谁在笑？",
+      "rawTitle": "内存暴涨，谁在哭？谁在笑？ #真财实学计划#零距离看懂财经 #内存 #芯片#黑白调X7",
+      "hashtags": [
+        "真财实学计划",
+        "零距离看懂财经",
+        "内存",
+        "芯片",
+        "黑白调X7"
+      ],
+      "videoUrl": "/video/7645505408425004329",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/d320b0fdb50b4007af19d35cb0a15756~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=oK8p30e%2Ff5h7x2pVpjCNN9HhylU%3D",
+      "assignedTemplate": "T04"
+    },
+    {
+      "rank": 51,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "15.1万",
+      "likesNum": 151000,
+      "cleanTitle": "老乡鸡\"自曝\"，太敢玩了吧？",
+      "rawTitle": "老乡鸡\"自曝\"，太敢玩了吧？ #老乡鸡#老乡鸡溯源报告",
+      "hashtags": [
+        "老乡鸡",
+        "老乡鸡溯源报告"
+      ],
+      "videoUrl": "/video/7645142738215652644",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/a5b8fd4c23524d1f90c6d182bd649d99~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=jPrnagThv5rmg3gYu5h4gs4L%2FM8%3D",
+      "assignedTemplate": "T10"
+    },
+    {
+      "rank": 52,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "7.6万",
+      "likesNum": 76000,
+      "cleanTitle": "美国政府破天荒入股民企，是要密谋什么大业...?",
+      "rawTitle": "美国政府破天荒入股民企，是要密谋什么大业...? #真财实学计划 #零距离看懂财经",
+      "hashtags": [
+        "真财实学计划",
+        "零距离看懂财经"
+      ],
+      "videoUrl": "/video/7642726635032055083",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/904c3eafa544435cad4fbb2ebf3caf11~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=Kfj8S1f55VWGjbaNLU3%2BWSLqKuc%3D",
+      "assignedTemplate": "T01"
+    },
+    {
+      "rank": 53,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "16.9万",
+      "likesNum": 169000,
+      "cleanTitle": "一口气了解亚洲金融危机",
+      "rawTitle": "一口气了解亚洲金融危机 #零距离看懂财经 #亚洲金融危机",
+      "hashtags": [
+        "零距离看懂财经",
+        "亚洲金融危机"
+      ],
+      "videoUrl": "/video/7639678777034870054",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/6caacc38a470497b9e3c4a0ad942eef0~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=7x1gPqLpsNI7nEVeNsxL3nrhLiA%3D",
+      "assignedTemplate": "T04"
+    },
+    {
+      "rank": 54,
+      "isPinned": false,
+      "isCoCreated": true,
+      "isNote": false,
+      "likesText": "11.3万",
+      "likesNum": 113000,
+      "cleanTitle": "【抖音独家】一口气了解黄金，金价受什么影响？",
+      "rawTitle": "【抖音独家】一口气了解黄金，金价受什么影响？ #真财实学计划  #抖音精选公开课 @抖音精选官方账号 @抖音投教基地",
+      "hashtags": [
+        "真财实学计划",
+        "抖音精选公开课"
+      ],
+      "videoUrl": "/video/7634082287675657523",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/8c0f4f7c732f461a85284b0b6c9dfb7e~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=UvGDNF32OfpE2BDVtcfYrHKQrg8%3D",
+      "assignedTemplate": "T12"
+    },
+    {
+      "rank": 55,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "14.4万",
+      "likesNum": 144000,
+      "cleanTitle": "药价，背后的谈判...",
+      "rawTitle": "药价，背后的谈判... #零距离看懂财经 #药价",
+      "hashtags": [
+        "零距离看懂财经",
+        "药价"
+      ],
+      "videoUrl": "/video/7638509483882237220",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/2a0cdd6c485342eea9da61163cb8607d~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=PD6BS3000s3XH29Q6Iik5shYqb4%3D",
+      "assignedTemplate": "T06"
+    },
+    {
+      "rank": 56,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "8.4万",
+      "likesNum": 84000,
+      "cleanTitle": "集体被罚35亿，大厂们对外卖做了什么…？",
+      "rawTitle": "集体被罚35亿，大厂们对外卖做了什么…？ #零距离看懂财经",
+      "hashtags": [
+        "零距离看懂财经"
+      ],
+      "videoUrl": "/video/7633235465029684526",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/edb8f0272d7442058da8514ce955e650~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=JM3CIBFDA%2FgMXKvzSN61i3AXw9s%3D",
+      "assignedTemplate": "T09"
+    },
+    {
+      "rank": 57,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "9.3万",
+      "likesNum": 93000,
+      "cleanTitle": "不想卖枕头的酒店，不是好图书馆？",
+      "rawTitle": "不想卖枕头的酒店，不是好图书馆？ #商业分析 #亚朵",
+      "hashtags": [
+        "商业分析",
+        "亚朵"
+      ],
+      "videoUrl": "/video/7632518301003828507",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/b6dd334fa6a44d99bf90346943a9b3d4~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=3bO6Y46En07Upje5ZgEKf6ZTwiA%3D",
+      "assignedTemplate": "T10"
+    },
+    {
+      "rank": 58,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "9.8万",
+      "likesNum": 98000,
+      "cleanTitle": "私募信贷接连暴雷，释放了什么信号？",
+      "rawTitle": "私募信贷接连暴雷，释放了什么信号？ #零距离看懂财经 #抖音精选让我装到了 #抖音精选",
+      "hashtags": [
+        "零距离看懂财经",
+        "抖音精选让我装到了",
+        "抖音精选"
+      ],
+      "videoUrl": "/video/7631441410851360041",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/40c3a4ed5bc9460f88b7b775b07b5263~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=Gkri6yptADkERbqPHJ5mYmNbxp4%3D",
+      "assignedTemplate": "T03"
+    },
+    {
+      "rank": 59,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "6.7万",
+      "likesNum": 67000,
+      "cleanTitle": "两个CEO都来了，大众中国3年憋了什么大招？",
+      "rawTitle": "两个CEO都来了，大众中国3年憋了什么大招？ #商业分析  #见证大众时刻  #2026大众汽车集团媒体之夜",
+      "hashtags": [
+        "商业分析",
+        "见证大众时刻",
+        "2026大众汽车集团媒体之夜"
+      ],
+      "videoUrl": "/video/7630120594146676014",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/abfd8d05d3b3401d96f407553e684d5c~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=5znXt6wbrx1CqxWWKo8%2Bc4oLbGs%3D",
+      "assignedTemplate": "T12"
+    },
+    {
+      "rank": 60,
+      "isPinned": false,
+      "isCoCreated": true,
+      "isNote": false,
+      "likesText": "52.9万",
+      "likesNum": 529000,
+      "cleanTitle": "【抖音独家】探秘海底6000米天然气田，我发现....",
+      "rawTitle": "【抖音独家】探秘海底6000米天然气田，我发现.... #展望十五五  #燃起来了大国重器 #创作阶梯计划 #共画十五五",
+      "hashtags": [
+        "展望十五五",
+        "燃起来了大国重器",
+        "创作阶梯计划",
+        "共画十五五"
+      ],
+      "videoUrl": "/video/7629193962019966271",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/c4d30c57a21a4c258509d876f52264db~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=YGeeaBloOk%2B60lst9IkynjOAzpM%3D",
+      "assignedTemplate": "T11"
+    },
+    {
+      "rank": 61,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "15.6万",
+      "likesNum": 156000,
+      "cleanTitle": "对话多邻国创始人 | 大佬也要向华尔街低头?",
+      "rawTitle": "对话多邻国创始人 | 大佬也要向华尔街低头? #零距离看懂财经 #多邻国",
+      "hashtags": [
+        "零距离看懂财经",
+        "多邻国"
+      ],
+      "videoUrl": "/video/7627418347633741090",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/2b8777e0ac854634a605e5ea1b029539~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=DLUZ6%2FgBaIAdb7Lnpi5BLLgAYoI%3D",
+      "assignedTemplate": "T12"
+    },
+    {
+      "rank": 62,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "9.3万",
+      "likesNum": 93000,
+      "cleanTitle": "美国的无人驾驶出租车，体验如何？（非广告 放心看）",
+      "rawTitle": "美国的无人驾驶出租车，体验如何？（非广告 放心看） #零距离看懂财经 #无人驾驶",
+      "hashtags": [
+        "零距离看懂财经",
+        "无人驾驶"
+      ],
+      "videoUrl": "/video/7626651499015261478",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/b287e2de151948e29d34af6547cfb9a4~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=BF9FbBr9iRlydcGiUHsUL5ItaKY%3D",
+      "assignedTemplate": "T11"
+    },
+    {
+      "rank": 63,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "15.0万",
+      "likesNum": 150000,
+      "cleanTitle": "全球最大并购案，背后是马斯克的什么顶级\"阳谋\"？",
+      "rawTitle": "全球最大并购案，背后是马斯克的什么顶级\"阳谋\"？ #零距离看懂财经 #马斯克",
+      "hashtags": [
+        "零距离看懂财经",
+        "马斯克"
+      ],
+      "videoUrl": "/video/7624539825743416576",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/55d179dfbfb643e0a18df364b1f4d9e5~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=TCTnnmsK3kdPdyu7j%2BlSpjvl3BM%3D",
+      "assignedTemplate": "T02"
+    },
+    {
+      "rank": 64,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "4.5万",
+      "likesNum": 45000,
+      "cleanTitle": "一个视频讲清楚，Openclaw到底是啥！怎么就爆火了？ （非广 放心看～）",
+      "rawTitle": "一个视频讲清楚，Openclaw到底是啥！怎么就爆火了？ （非广 放心看～）#零距离看懂财经 #openclaw",
+      "hashtags": [
+        "零距离看懂财经",
+        "openclaw"
+      ],
+      "videoUrl": "/video/7621117133543443738",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/53e419f5aa9d4a42a6c66f165a72b9d6~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=09Va9um%2FxNgjP1%2BlCoxbgwRySFw%3D",
+      "assignedTemplate": "T07"
+    },
+    {
+      "rank": 65,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "9.8万",
+      "likesNum": 98000,
+      "cleanTitle": "我们来整体了解一下全球的能源格局",
+      "rawTitle": "我们来整体了解一下全球的能源格局 #零距离看懂财经 #能源 #石油",
+      "hashtags": [
+        "零距离看懂财经",
+        "能源",
+        "石油"
+      ],
+      "videoUrl": "/video/7620610092878122259",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/7ba08e9f0b594d4b98d8579180129ee9~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=GonxrswqEE9Jbtvv8G3Aw1BI%2BQo%3D",
+      "assignedTemplate": "T01"
+    },
+    {
+      "rank": 66,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "6.3万",
+      "likesNum": 63000,
+      "cleanTitle": "伊朗战争，美国的底线是什么?",
+      "rawTitle": "伊朗战争，美国的底线是什么? #零距离看懂财经 #能源",
+      "hashtags": [
+        "零距离看懂财经",
+        "能源"
+      ],
+      "videoUrl": "/video/7620609117891136822",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/3c8f2705b037430fa9f3d94e12557247~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=hsWpB4RXeEOAC7aGFmlRosbBtAk%3D",
+      "assignedTemplate": "T01"
+    },
+    {
+      "rank": 67,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "11.7万",
+      "likesNum": 117000,
+      "cleanTitle": "我们来聊聊伊朗战争的焦点 - 霍尔木兹海峡",
+      "rawTitle": "我们来聊聊伊朗战争的焦点 - 霍尔木兹海峡 #零距离看懂财经 #霍尔木兹海峡",
+      "hashtags": [
+        "零距离看懂财经",
+        "霍尔木兹海峡"
+      ],
+      "videoUrl": "/video/7620607704406576425",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/c1dbd7f42a6e4a41907173ac9548ccb8~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=9lrf0NlDI4sKuh2no8oaPSudJgM%3D",
+      "assignedTemplate": "T01"
+    },
+    {
+      "rank": 68,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "6.9万",
+      "likesNum": 69000,
+      "cleanTitle": "做自媒体6年了，我想说…",
+      "rawTitle": "做自媒体6年了，我想说… #vlog #工作 #感悟",
+      "hashtags": [
+        "vlog",
+        "工作",
+        "感悟"
+      ],
+      "videoUrl": "/video/7616911949053447487",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/e58e1c2d44214bdab864fcf6c04d4f38~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=b%2F7X4BNR3QnTARD5dGpZrfUNLe4%3D",
+      "assignedTemplate": "T11"
+    },
+    {
+      "rank": 69,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "2.0万",
+      "likesNum": 20000,
+      "cleanTitle": "巨头春节AI大战，究竟谁赢了？",
+      "rawTitle": "巨头春节AI大战，究竟谁赢了？ #AI   #方太全球智慧厨房生态大会  #方太智慧厨房专家",
+      "hashtags": [
+        "AI",
+        "方太全球智慧厨房生态大会",
+        "方太智慧厨房专家"
+      ],
+      "videoUrl": "/video/7616536797161540918",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/2fc9898e341e43d0802c8de5d8d1686a~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=MlH0o%2FMrsc%2FV%2BlVnkkL%2B5jbJE2w%3D",
+      "assignedTemplate": "T03"
+    },
+    {
+      "rank": 70,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "19.2万",
+      "likesNum": 192000,
+      "cleanTitle": "消失的折痕，究竟经历了什么？",
+      "rawTitle": "消失的折痕，究竟经历了什么？ #折叠屏 #oppofindn6 #findn6无感折痕",
+      "hashtags": [
+        "折叠屏",
+        "oppofindn6",
+        "findn6无感折痕"
+      ],
+      "videoUrl": "/video/7615884663810215208",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/cf6da02233b04b3e96b839928980cdd7~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=tjofgWUVrWsd1GkYshOrD%2BWX4ak%3D",
+      "assignedTemplate": "T05"
+    },
+    {
+      "rank": 71,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "7.1万",
+      "likesNum": 71000,
+      "cleanTitle": "难得给自己放个假，大家跟我一起来看看南极吧～",
+      "rawTitle": "难得给自己放个假，大家跟我一起来看看南极吧～ #企鹅#极地跳水 #南极",
+      "hashtags": [
+        "企鹅",
+        "极地跳水",
+        "南极"
+      ],
+      "videoUrl": "/video/7613605593525275955",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/cd5f03fcd3e544f99d78584b5fd49058~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=W6RtNYI%2BOia%2F9vYJGU5bEcWkMaE%3D",
+      "assignedTemplate": "T11"
+    },
+    {
+      "rank": 72,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": true,
+      "likesText": "4.0万",
+      "likesNum": 40000,
+      "cleanTitle": "来了趟南极，真的可以说是人生旅行了！。vlog在路上了～",
+      "rawTitle": "来了趟南极，真的可以说是人生旅行了！。vlog在路上了～ #企鹅 #极地跳水",
+      "hashtags": [
+        "企鹅",
+        "极地跳水"
+      ],
+      "videoUrl": "https://www.douyin.com/note/7612489159606004047",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-0813c001/o8E2kkIFPAlLWJIoDf0Lf3AIGeAFLCAUXIAmfQ~noop.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&se=false&x-expires=1798610400&x-signature=qQtludjR8dY9%2BSDDoh3RWzjim%2BI%3D",
+      "assignedTemplate": "T11"
+    },
+    {
+      "rank": 73,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "7.8万",
+      "likesNum": 78000,
+      "cleanTitle": "从巴黎的小跟班，到时尚圈大霸主，米兰凭什么？",
+      "rawTitle": "从巴黎的小跟班，到时尚圈大霸主，米兰凭什么？ #allbirds  #allbirds天丝鞋",
+      "hashtags": [
+        "allbirds",
+        "allbirds天丝鞋"
+      ],
+      "videoUrl": "/video/7611478554081037578",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/7d01f602de2445119a797c78b818f8dc~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=136qSSJzL336SPHNBpcIfYLJk74%3D",
+      "assignedTemplate": "T08"
+    },
+    {
+      "rank": 74,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "6.5万",
+      "likesNum": 65000,
+      "cleanTitle": "黄金白银大崩盘，谁是幕后推手？",
+      "rawTitle": "黄金白银大崩盘，谁是幕后推手？ #春节世界观察#新年囤点专业货 #黄金 #白银",
+      "hashtags": [
+        "春节世界观察",
+        "新年囤点专业货",
+        "黄金",
+        "白银"
+      ],
+      "videoUrl": "/video/7609693379068284211",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/2125f58270a642ad96ffd82e8241f814~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=OIrwjhq3HUKNwhE0wEQHLFj1tK0%3D",
+      "assignedTemplate": "T04"
+    },
+    {
+      "rank": 75,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "28.3万",
+      "likesNum": 283000,
+      "cleanTitle": "奢侈品疯抢的全球最贵购物街，就这...？",
+      "rawTitle": "奢侈品疯抢的全球最贵购物街，就这...？ #米兰阿里廊#千问#米兰冬奥会#春节世界观察",
+      "hashtags": [
+        "米兰阿里廊",
+        "千问",
+        "米兰冬奥会",
+        "春节世界观察"
+      ],
+      "videoUrl": "/video/7608486347346627890",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/74b5570a9c6b4628ab88ac732055af97~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=fLmeVmNxL3lECIbvzuN8JTW%2B6D0%3D",
+      "assignedTemplate": "T11"
+    },
+    {
+      "rank": 76,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "36.1万",
+      "likesNum": 361000,
+      "cleanTitle": "跑到米兰冬奥后台，我发现了…",
+      "rawTitle": "跑到米兰冬奥后台，我发现了… #米兰冬奥会#此刻皆不凡#TCL奥林匹克全球合作伙伴#春节世界观察",
+      "hashtags": [
+        "米兰冬奥会",
+        "此刻皆不凡",
+        "TCL奥林匹克全球合作伙伴",
+        "春节世界观察"
+      ],
+      "videoUrl": "/video/7607617111090875674",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/4cd6ef5f8d3d45acaa35f969e0ad94da~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=1gIWkUYYdgwgUTIQtPdL%2FZ%2FJM58%3D",
+      "assignedTemplate": "T11"
+    },
+    {
+      "rank": 77,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "13.6万",
+      "likesNum": 136000,
+      "cleanTitle": "携程被反垄断调查，是因为太赚钱了么？",
+      "rawTitle": "携程被反垄断调查，是因为太赚钱了么？ #携程 #春节世界观察 #新年囤点专业货",
+      "hashtags": [
+        "携程",
+        "春节世界观察",
+        "新年囤点专业货"
+      ],
+      "videoUrl": "/video/7605144903886048531",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/dc345297e5a2429ca490e0a802987fba~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=FvUsmjlrSa%2FHsBE4XdrNVbSW19U%3D",
+      "assignedTemplate": "T06"
+    },
+    {
+      "rank": 78,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "32.2万",
+      "likesNum": 322000,
+      "cleanTitle": "坐拥金山，却变成人间炼狱，委内瑞拉到底经历了什么?",
+      "rawTitle": "坐拥金山，却变成人间炼狱，委内瑞拉到底经历了什么? #零距离看懂财经 #委内瑞拉",
+      "hashtags": [
+        "零距离看懂财经",
+        "委内瑞拉"
+      ],
+      "videoUrl": "/video/7601778576295202099",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/f245dd14302d4f23aa0ed366b2c6f271~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=pjsIKhdcQiUVpG6SbkpJjjwJ5Dc%3D",
+      "assignedTemplate": "T01"
+    },
+    {
+      "rank": 79,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "2.6万",
+      "likesNum": 26000,
+      "cleanTitle": "从卖硬件到卖生态，它葫芦里卖的什么药？",
+      "rawTitle": "从卖硬件到卖生态，它葫芦里卖的什么药？ #暗影精灵  #HyperX暗影精灵#CES  #游戏本",
+      "hashtags": [
+        "暗影精灵",
+        "HyperX暗影精灵",
+        "CES",
+        "游戏本"
+      ],
+      "videoUrl": "/video/7600709478131977481",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/f770f603f4a1420487a0087cfb48cf1b~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=JkN8Ssm7IfAiQ%2FypmRAhEg%2BziEc%3D",
+      "assignedTemplate": "T10"
+    },
+    {
+      "rank": 80,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "9.1万",
+      "likesNum": 91000,
+      "cleanTitle": "金融圈爆雷不断，为啥保险公司几乎不倒？",
+      "rawTitle": "金融圈爆雷不断，为啥保险公司几乎不倒？ #保险",
+      "hashtags": [
+        "保险"
+      ],
+      "videoUrl": "/video/7597718249052146994",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/ed4b1a25a21a4b61867bc730d69d047f~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=dnwGqnjcNz2fdJatRuYkGNidxvo%3D",
+      "assignedTemplate": "T06"
+    },
+    {
+      "rank": 81,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "9.9万",
+      "likesNum": 99000,
+      "cleanTitle": "来抽50台iPhone 17，万一中了呢~",
+      "rawTitle": "来抽50台iPhone 17，万一中了呢~ #抖音精选宠粉福利",
+      "hashtags": [
+        "抖音精选宠粉福利"
+      ],
+      "videoUrl": "/video/7597360664214064394",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/f80be07662ad43b8bacaf82e3e2ac9df~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=JDQY739yktV%2BeACNB06M6%2Fzvq8U%3D",
+      "assignedTemplate": "T09"
+    },
+    {
+      "rank": 82,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "11.9万",
+      "likesNum": 119000,
+      "cleanTitle": "全球资本盯上大火箭，why？",
+      "rawTitle": "全球资本盯上大火箭，why？ #火箭 #零距离看懂财经  #燃起来了大国重器",
+      "hashtags": [
+        "火箭",
+        "零距离看懂财经",
+        "燃起来了大国重器"
+      ],
+      "videoUrl": "/video/7595958403957148982",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/6d7b64bb63a740d095015603d98efcd7~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=DxyPJPmcmHYdq%2F97AdUEy3LLF4U%3D",
+      "assignedTemplate": "T01"
+    },
+    {
+      "rank": 83,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "7.5万",
+      "likesNum": 75000,
+      "cleanTitle": "英特尔，这次能翻盘么？",
+      "rawTitle": "英特尔，这次能翻盘么？ #豹有AI全能真显好 #第三代酷睿Ultra #上新了在抖音",
+      "hashtags": [
+        "豹有AI全能真显好",
+        "第三代酷睿Ultra",
+        "上新了在抖音"
+      ],
+      "videoUrl": "/video/7595219279717420351",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/9307732428ff4c1e88296b9c72d88042~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=OxBhsaXwiycBXyr6NqSyPWiodbI%3D",
+      "assignedTemplate": "T02"
+    },
+    {
+      "rank": 84,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "7.1万",
+      "likesNum": 71000,
+      "cleanTitle": "国内机器人的\"最强大脑\"，进化程度怎么样了？",
+      "rawTitle": "国内机器人的\"最强大脑\"，进化程度怎么样了？ #机器人  #人形机器人  #自变量机器人",
+      "hashtags": [
+        "机器人",
+        "人形机器人",
+        "自变量机器人"
+      ],
+      "videoUrl": "/video/7594703985567714614",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/1eb43c1128e74b28b59ae47f7293c77e~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=0FKItoLDIxS2zlnFwAgIcvLoVV4%3D",
+      "assignedTemplate": "T05"
+    },
+    {
+      "rank": 85,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "9.2万",
+      "likesNum": 92000,
+      "cleanTitle": "市值近600亿，大模型公司上市了！",
+      "rawTitle": "市值近600亿，大模型公司上市了！ #AI    #智谱ai",
+      "hashtags": [
+        "AI",
+        "智谱ai"
+      ],
+      "videoUrl": "/video/7593151603847204137",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/f56e5df4974749e2a9512237f761275b~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=BYmHFno9URudf5a2hKwDfdUWJwU%3D",
+      "assignedTemplate": "T03"
+    },
+    {
+      "rank": 86,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "26.8万",
+      "likesNum": 268000,
+      "cleanTitle": "美国突袭委内瑞拉抓走马杜罗，就是为了它的石油吗？",
+      "rawTitle": "美国突袭委内瑞拉抓走马杜罗，就是为了它的石油吗？ #零距离看懂财经 #委内瑞拉  #燃起来了大国重器",
+      "hashtags": [
+        "零距离看懂财经",
+        "委内瑞拉",
+        "燃起来了大国重器"
+      ],
+      "videoUrl": "/video/7592922220792483091",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/eb00104157c94ef7977d51301bd6933f~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=cl7bTBpoWmr9s1VdNwSzChw2oKc%3D",
+      "assignedTemplate": "T06"
+    },
+    {
+      "rank": 87,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "12.6万",
+      "likesNum": 126000,
+      "cleanTitle": "巨头们的新战场，怎么纷纷跟\"打折\"干上了？",
+      "rawTitle": "巨头们的新战场，怎么纷纷跟\"打折\"干上了？ #硬折扣  #好想来",
+      "hashtags": [
+        "硬折扣",
+        "好想来"
+      ],
+      "videoUrl": "/video/7592459630429719842",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/c203b474640d4f9bb85c97f39c9258cb~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=tAVCr0v%2FGVTp3HSgWeokbN4Q55U%3D",
+      "assignedTemplate": "T09"
+    },
+    {
+      "rank": 88,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "2.1万",
+      "likesNum": 21000,
+      "cleanTitle": "网友给华为乾崑智驾灵魂10问，高管只答了…",
+      "rawTitle": "网友给华为乾崑智驾灵魂10问，高管只答了… #一汽奥迪A5L乾崑智驾版到店热销 #一汽奥迪全面迎来智能化",
+      "hashtags": [
+        "一汽奥迪A5L乾崑智驾版到店热销",
+        "一汽奥迪全面迎来智能化"
+      ],
+      "videoUrl": "/video/7589560924344782095",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/8526eaae9dd84e258991cfd81439bc46~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=R4RV2h51GSCaNAT5iK7JgQEVXlg%3D",
+      "assignedTemplate": "T10"
+    },
+    {
+      "rank": 89,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "59.2万",
+      "likesNum": 592000,
+      "cleanTitle": "【年度总结】一口气了解过去一年的全球经济｜关税战新格局",
+      "rawTitle": "【年度总结】一口气了解过去一年的全球经济｜关税战新格局 #零距离看懂财经 #燃起来了大国重器 #千问 #千问APP",
+      "hashtags": [
+        "零距离看懂财经",
+        "燃起来了大国重器",
+        "千问",
+        "千问APP"
+      ],
+      "videoUrl": "/video/7589125613068291370",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/27487998ea7644e3be00e263e2ca6c66~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=kh6fhnjc%2FPbg6ZukuIz6Ea5FBrA%3D",
+      "assignedTemplate": "T01"
+    },
+    {
+      "rank": 90,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "10.2万",
+      "likesNum": 102000,
+      "cleanTitle": "字节布局AI，不按常理出牌？",
+      "rawTitle": "字节布局AI，不按常理出牌？ #火山引擎",
+      "hashtags": [
+        "火山引擎"
+      ],
+      "videoUrl": "/video/7587351965294791951",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/02a81150e65549eea66539a26fca77d1~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=Hxo1TcRs%2F8fK6v8712sOY6S9dbM%3D",
+      "assignedTemplate": "T07"
+    },
+    {
+      "rank": 91,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "13.5万",
+      "likesNum": 135000,
+      "cleanTitle": "同一款药价格差3倍，中国药价体系背后有何玄机？",
+      "rawTitle": "同一款药价格差3倍，中国药价体系背后有何玄机？ #买药 #2025京东健康年度好物",
+      "hashtags": [
+        "买药",
+        "2025京东健康年度好物"
+      ],
+      "videoUrl": "/video/7585188823257206042",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/e956b334209f42d885cca398d7820af9~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=tgq1PtzwmmrSGsiT73CpGqzivg8%3D",
+      "assignedTemplate": "T08"
+    },
+    {
+      "rank": 92,
+      "isPinned": false,
+      "isCoCreated": true,
+      "isNote": false,
+      "likesText": "73.5万",
+      "likesNum": 735000,
+      "cleanTitle": "【抖音独家】地下58米，我钻进了全球最长海底高铁隧道...",
+      "rawTitle": "【抖音独家】地下58米，我钻进了全球最长海底高铁隧道... #创作阶梯计划  #抖音热点记忆2025   #展望十五五  #燃起来了大国重器",
+      "hashtags": [
+        "创作阶梯计划",
+        "抖音热点记忆2025",
+        "展望十五五",
+        "燃起来了大国重器"
+      ],
+      "videoUrl": "/video/7583961928079363374",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/815f61c708bf421d8505e66802dcba27~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=LEAtlASb%2BIgDJm4kbhrjdCWONfU%3D",
+      "assignedTemplate": "T11"
+    },
+    {
+      "rank": 93,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "7.8万",
+      "likesNum": 78000,
+      "cleanTitle": "车圈来了个新\"太子\"，这是要干什么大事儿？",
+      "rawTitle": "车圈来了个新\"太子\"，这是要干什么大事儿？ #零距离看懂财经#同行三千万一路新长安 #新长安新安全天枢智能",
+      "hashtags": [
+        "零距离看懂财经",
+        "同行三千万一路新长安",
+        "新长安新安全天枢智能"
+      ],
+      "videoUrl": "/video/7582918763654237491",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/07bc95ba5b394bc2b24012882b5c0f22~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=VJ91CoHfDRzlFP0PEfpVTUqOA5w%3D",
+      "assignedTemplate": "T10"
+    },
+    {
+      "rank": 94,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "20.7万",
+      "likesNum": 207000,
+      "cleanTitle": "一口气了解赌球",
+      "rawTitle": "一口气了解赌球 #真财实学计划 #零距离看懂财经",
+      "hashtags": [
+        "真财实学计划",
+        "零距离看懂财经"
+      ],
+      "videoUrl": "/video/7582507063704653066",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/d2fba259c8be48e8a1d68657e6cfa5d1~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=DMd86%2FW%2BEfZIzGxgb0bab8BJRFc%3D",
+      "assignedTemplate": "T07"
+    },
+    {
+      "rank": 95,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "9.2万",
+      "likesNum": 92000,
+      "cleanTitle": "香港大火背后：高层住宅困局怎么解？",
+      "rawTitle": "香港大火背后：高层住宅困局怎么解？ #零距离看懂财经",
+      "hashtags": [
+        "零距离看懂财经"
+      ],
+      "videoUrl": "/video/7578853427287985414",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/0dccad0a76a741d3a659e3d06e2b8a4c~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=K%2FIVLdCtlfCV6DrJpLEAbjH0p7Y%3D",
+      "assignedTemplate": "T06"
+    },
+    {
+      "rank": 96,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "14.9万",
+      "likesNum": 149000,
+      "cleanTitle": "星巴克中国\"卖身\"，9.9的时代要来了吗？ (不是广告，放心看吧~)",
+      "rawTitle": "星巴克中国\"卖身\"，9.9的时代要来了吗？ (不是广告，放心看吧~)#零距离看懂财经 #星巴克",
+      "hashtags": [
+        "零距离看懂财经",
+        "星巴克"
+      ],
+      "videoUrl": "/video/7577612948550520099",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/993e0101aa5e4136aad0e8f6ee5f8ce1~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=eG1RQ8kaGfLqlgbEfP%2Fu3DJACNQ%3D",
+      "assignedTemplate": "T10"
+    },
+    {
+      "rank": 97,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "12.7万",
+      "likesNum": 127000,
+      "cleanTitle": "中美谈判桌上的新玩家，竟然是...?",
+      "rawTitle": "中美谈判桌上的新玩家，竟然是...? #燃起来了大国重器 #大豆",
+      "hashtags": [
+        "燃起来了大国重器",
+        "大豆"
+      ],
+      "videoUrl": "/video/7575453337173200169",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/cb7d2d2792094bb692135b695db5d992~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=ARKk%2FvTZTQKurU43KeLmEfckkQs%3D",
+      "assignedTemplate": "T02"
+    },
+    {
+      "rank": 98,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "2.8万",
+      "likesNum": 28000,
+      "cleanTitle": "\"小度小度\"，你还好嘛？",
+      "rawTitle": "\"小度小度\"，你还好嘛？ #AI  #小度 #智能硬件",
+      "hashtags": [
+        "AI",
+        "小度",
+        "智能硬件"
+      ],
+      "videoUrl": "/video/7574988257562348854",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/5ca2864b550544f7bd5516d8810b58c9~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=mcPNt4Mse5WBPuAKZO6FbtD0A1M%3D",
+      "assignedTemplate": "T05"
+    },
+    {
+      "rank": 99,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "5.0万",
+      "likesNum": 50000,
+      "cleanTitle": "二手车，水有多\"深\"？",
+      "rawTitle": "二手车，水有多\"深\"？ #二手车#懂车帝直营二手车",
+      "hashtags": [
+        "二手车",
+        "懂车帝直营二手车"
+      ],
+      "videoUrl": "/video/7573214370541440302",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/467d91e403e84797a7682f0300c09535~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=ggV%2BTpRBjlv9ZQLWw0zbKeESH%2Fk%3D",
+      "assignedTemplate": "T07"
+    },
+    {
+      "rank": 100,
+      "isPinned": false,
+      "isCoCreated": false,
+      "isNote": false,
+      "likesText": "9.7万",
+      "likesNum": 97000,
+      "cleanTitle": "GDP是会骗人的 | 一口气了解GDP",
+      "rawTitle": "GDP是会骗人的 | 一口气了解GDP #零距离看懂财经 #GDP",
+      "hashtags": [
+        "零距离看懂财经",
+        "GDP"
+      ],
+      "videoUrl": "/video/7572561324761156873",
+      "coverUrl": "https://p3-pc-sign.douyinpic.com/tos-cn-i-dy/4c3176f0118f4cf4ab149cbabe98e829~tplv-dy-cropcenter:323:430.jpeg?biz_tag=pcweb_cover&from=327834062&lk3s=138a59ce&s=PackSourceEnum_PUBLISH&sc=cover&se=true&sh=323_430&x-expires=2112760800&x-signature=pnWPC%2Bnyyt4H6%2FQjl2t4OsP3j8s%3D",
+      "assignedTemplate": "T08"
+    }
+  ]
+}
