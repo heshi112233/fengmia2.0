@@ -3,9 +3,12 @@ import { TEMPLATE_MAP } from '../data/templates';
 import {
   ASPECT_RATIOS,
   AspectRatioKey,
+  CoverCard,
   CoverState,
+  ElementTransform,
   FontStyleType,
-  LayerBoundsMap,
+  InteractiveLayerId,
+  LayerBounds,
   ProceduralBgStyle,
 } from '../types/cover';
 import { getDemoPresenterPlaceholder } from './backgroundRemoval';
@@ -93,7 +96,6 @@ function drawProceduralBackground(
 ) {
   const rand = seededRandom(seed + 137);
 
-  // 基础径向/线性渐变底色
   const bgGrad = ctx.createLinearGradient(0, 0, w * 0.4, h);
   bgGrad.addColorStop(0, baseColor);
   bgGrad.addColorStop(1, '#040508');
@@ -105,14 +107,28 @@ function drawProceduralBackground(
     ctx.fillStyle = skyGrad;
     ctx.fillRect(0, 0, w, h);
   } else if (style === 'pop-sunburst') {
-    const popGrad = ctx.createRadialGradient(w * 0.5, h * 0.45, w * 0.05, w * 0.5, h * 0.5, Math.max(w, h) * 0.8);
+    const popGrad = ctx.createRadialGradient(
+      w * 0.5,
+      h * 0.45,
+      w * 0.05,
+      w * 0.5,
+      h * 0.5,
+      Math.max(w, h) * 0.8
+    );
     popGrad.addColorStop(0, '#FDE047');
     popGrad.addColorStop(0.5, '#F59E0B');
     popGrad.addColorStop(1, '#B45309');
     ctx.fillStyle = popGrad;
     ctx.fillRect(0, 0, w, h);
   } else if (style === 'brand-studio') {
-    const bGrad = ctx.createRadialGradient(w * 0.5, h * 0.35, 30, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
+    const bGrad = ctx.createRadialGradient(
+      w * 0.5,
+      h * 0.35,
+      30,
+      w * 0.5,
+      h * 0.5,
+      Math.max(w, h) * 0.75
+    );
     bGrad.addColorStop(0, accentColor);
     bGrad.addColorStop(0.65, baseColor);
     bGrad.addColorStop(1, '#03120C');
@@ -130,8 +146,14 @@ function drawProceduralBackground(
     ctx.fillRect(0, 0, w, h);
   }
 
-  // 中心主题氛围光晕
-  const glow = ctx.createRadialGradient(w * 0.5, h * 0.48, 10, w * 0.5, h * 0.48, Math.max(w, h) * 0.58);
+  const glow = ctx.createRadialGradient(
+    w * 0.5,
+    h * 0.48,
+    10,
+    w * 0.5,
+    h * 0.48,
+    Math.max(w, h) * 0.58
+  );
   glow.addColorStop(0, accentColor + '44');
   glow.addColorStop(0.5, accentColor + '16');
   glow.addColorStop(1, 'rgba(0,0,0,0)');
@@ -143,7 +165,6 @@ function drawProceduralBackground(
   ctx.save();
   switch (style) {
     case 'macro-globe': {
-      // 地球经纬线 + 暗金微粒
       const cx = w * 0.5;
       const cy = h * 0.58;
       const r = Math.min(w, h) * 0.42;
@@ -160,7 +181,6 @@ function drawProceduralBackground(
         ctx.ellipse(cx, cy, r, (r * i) / 5, 0, 0, Math.PI * 2);
         ctx.stroke();
       }
-      // 宏观光线束
       ctx.strokeStyle = 'rgba(255,255,255,0.06)';
       for (let i = 0; i < 12; i++) {
         const y = rand() * h;
@@ -173,7 +193,6 @@ function drawProceduralBackground(
     }
 
     case 'duel-boardroom': {
-      // 摩天大楼网格玻璃光影
       ctx.strokeStyle = 'rgba(148, 163, 184, 0.1)';
       ctx.lineWidth = 1.5;
       const step = Math.round(w / 14);
@@ -189,7 +208,6 @@ function drawProceduralBackground(
         ctx.lineTo(w, y + h * 0.04);
         ctx.stroke();
       }
-      // 顶角强聚光斜柱
       const beam = ctx.createLinearGradient(0, 0, w * 0.7, h * 0.8);
       beam.addColorStop(0, 'rgba(255,255,255,0.12)');
       beam.addColorStop(1, 'rgba(255,255,255,0)');
@@ -205,7 +223,6 @@ function drawProceduralBackground(
     }
 
     case 'capital-grid': {
-      // 资本牌桌透视线 + 浮空矩阵卡片
       ctx.strokeStyle = 'rgba(96, 165, 250, 0.16)';
       ctx.lineWidth = 1.5;
       const vpX = w * 0.5;
@@ -222,7 +239,6 @@ function drawProceduralBackground(
         ctx.lineTo(w, h * r);
         ctx.stroke();
       }
-      // 顶部隐约品牌卡轮廓
       ctx.fillStyle = 'rgba(255,255,255,0.05)';
       ctx.strokeStyle = 'rgba(255,255,255,0.12)';
       for (let i = 0; i < 5; i++) {
@@ -239,7 +255,6 @@ function drawProceduralBackground(
     }
 
     case 'crash-kline': {
-      // 暴跌红绿 K线 + 警戒条纹
       const pts: Array<[number, number]> = [];
       let curY = h * 0.35;
       for (let x = 0; x <= w + 40; x += w / 18) {
@@ -247,7 +262,6 @@ function drawProceduralBackground(
         curY = Math.max(h * 0.2, Math.min(h * 0.85, curY));
         pts.push([x, curY]);
       }
-      // 红线下填渐变
       const areaGrad = ctx.createLinearGradient(0, h * 0.3, 0, h);
       areaGrad.addColorStop(0, 'rgba(239, 68, 68, 0.36)');
       areaGrad.addColorStop(1, 'rgba(239, 68, 68, 0)');
@@ -265,7 +279,6 @@ function drawProceduralBackground(
       pts.forEach(([px, py], idx) => (idx === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py)));
       ctx.stroke();
 
-      // K线柱体
       pts.forEach(([px, py], idx) => {
         if (idx % 2 === 0) return;
         const isRed = rand() > 0.25;
@@ -277,7 +290,6 @@ function drawProceduralBackground(
     }
 
     case 'cyber-hud': {
-      // 赛博霓虹圆环 + 悬浮数据卡
       const cx = w * 0.5;
       const cy = h * 0.55;
       [0.24, 0.34, 0.44].forEach((ratio, idx) => {
@@ -289,7 +301,6 @@ function drawProceduralBackground(
         ctx.stroke();
       });
       ctx.setLineDash([]);
-      // 玻璃态小卡片
       for (let i = 0; i < 4; i++) {
         const cw = w * 0.18;
         const ch = h * 0.08;
@@ -307,8 +318,14 @@ function drawProceduralBackground(
     }
 
     case 'noir-spotlight': {
-      // 悬疑电影顶光锥 + 胶片噪点感细线
-      const cone = ctx.createRadialGradient(w * 0.5, h * 0.15, 20, w * 0.5, h * 0.65, Math.max(w, h) * 0.55);
+      const cone = ctx.createRadialGradient(
+        w * 0.5,
+        h * 0.15,
+        20,
+        w * 0.5,
+        h * 0.65,
+        Math.max(w, h) * 0.55
+      );
       cone.addColorStop(0, 'rgba(226, 232, 240, 0.18)');
       cone.addColorStop(0.55, 'rgba(51, 65, 85, 0.08)');
       cone.addColorStop(1, 'rgba(0, 0, 0, 0)');
@@ -323,7 +340,6 @@ function drawProceduralBackground(
     }
 
     case 'ink-clash': {
-      // 粗粝对角劈砍光束 + 飞溅墨点
       ctx.fillStyle = 'rgba(249, 115, 22, 0.14)';
       ctx.beginPath();
       ctx.moveTo(0, h * 0.72);
@@ -342,7 +358,6 @@ function drawProceduralBackground(
     }
 
     case 'bright-sky': {
-      // 高明度柔和白云团 + 阳光光晕
       ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
       for (let i = 0; i < 8; i++) {
         const cx = rand() * w;
@@ -357,7 +372,6 @@ function drawProceduralBackground(
     }
 
     case 'pop-sunburst': {
-      // 波普放射射线
       const cx = w * 0.5;
       const cy = h * 0.55;
       const rays = 20;
@@ -377,7 +391,6 @@ function drawProceduralBackground(
     }
 
     case 'brand-studio': {
-      // 单色品牌光环 + 几何斜角光带
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
       ctx.lineWidth = 4;
       ctx.beginPath();
@@ -389,7 +402,6 @@ function drawProceduralBackground(
     }
 
     case 'field-scrim': {
-      // 实拍默认底层示意图（若用户未上传自定义背景时给出科技隧道/工地氛围线条）
       ctx.strokeStyle = 'rgba(56, 189, 248, 0.18)';
       ctx.lineWidth = 2;
       for (let r = 80; r < Math.max(w, h) * 0.7; r += 65) {
@@ -401,7 +413,6 @@ function drawProceduralBackground(
     }
 
     case 'salon-warm': {
-      // 访谈杂志暖金边框与柔和条纹
       ctx.strokeStyle = 'rgba(253, 230, 138, 0.16)';
       ctx.lineWidth = 2;
       ctx.strokeRect(w * 0.04, h * 0.04, w * 0.92, h * 0.92);
@@ -415,9 +426,6 @@ function drawProceduralBackground(
   ctx.restore();
 }
 
-/**
- * 绘制带有“轮廓背光 + 亮暗微调 + 底部融底”的高清人像
- */
 function drawSubjectWithRimAndFade(
   ctx: CanvasRenderingContext2D,
   img: HTMLImageElement,
@@ -426,14 +434,13 @@ function drawSubjectWithRimAndFade(
   targetHeight: number,
   state: CoverState,
   isSecondary = false
-) {
+): { x: number; y: number; width: number; height: number } {
   const aspect = img.naturalWidth / img.naturalHeight;
   const drawH = targetHeight;
   const drawW = drawH * aspect;
   const dx = targetCenterX - drawW / 2;
   const dy = bottomY - drawH;
 
-  // 离屏合成以便安全应用底部渐变融底与滤镜，不影响主背景
   const off = document.createElement('canvas');
   off.width = Math.max(2, Math.ceil(drawW + 120));
   off.height = Math.max(2, Math.ceil(drawH + 120));
@@ -458,14 +465,12 @@ function drawSubjectWithRimAndFade(
   }
 
   octx.drawImage(img, padX, padY, drawW, drawH);
-  // 再叠一次无阴影本体让边缘锐利
   if (!isSecondary && state.useCutout && state.rimLightEnabled) {
     octx.shadowBlur = 0;
     octx.drawImage(img, padX, padY, drawW, drawH);
   }
   octx.restore();
 
-  // 底部自然融底透明渐变
   const fadeRatio = isSecondary ? 0.24 : state.bottomFadeStrength * 0.34;
   if (fadeRatio > 0.01) {
     octx.save();
@@ -512,25 +517,37 @@ function tokenizeHighlightLine(text: string, highlightWordsRaw: string): TextSeg
   }));
 }
 
-function drawStyledHeadlineLine(
+function measureHeadlineWidth(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  fontSize: number,
+  fontFamily: string
+): number {
+  if (!text.trim()) return 0;
+  ctx.save();
+  ctx.font = `900 ${fontSize}px ${fontFamily}`;
+  const width = ctx.measureText(text).width;
+  ctx.restore();
+  return width;
+}
+
+function drawStyledHeadlineCentered(
   ctx: CanvasRenderingContext2D,
   text: string,
   highlightWords: string,
-  centerX: number,
-  baselineY: number,
+  lineColor: string,
   fontSize: number,
   fontFamily: string,
-  align: 'center' | 'left',
   state: CoverState
-) {
-  if (!text.trim()) return;
+): number {
+  if (!text.trim()) return 0;
   ctx.font = `900 ${fontSize}px ${fontFamily}`;
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'left';
 
   const segments = tokenizeHighlightLine(text, highlightWords);
   const totalWidth = segments.reduce((sum, seg) => sum + ctx.measureText(seg.text).width, 0);
-  let cursorX = align === 'center' ? centerX - totalWidth / 2 : centerX;
+  let cursorX = -totalWidth / 2;
 
   for (const seg of segments) {
     const segW = ctx.measureText(seg.text).width;
@@ -542,7 +559,7 @@ function drawStyledHeadlineLine(
     ctx.shadowOffsetX = 0;
     ctx.shadowOffsetY = Math.max(5, fontSize * 0.08);
     ctx.fillStyle = state.strokeColor;
-    ctx.fillText(seg.text, cursorX, baselineY);
+    ctx.fillText(seg.text, cursorX, 0);
     ctx.restore();
 
     // 2. 粗描边
@@ -552,38 +569,54 @@ function drawStyledHeadlineLine(
       ctx.miterLimit = 2;
       ctx.strokeStyle = state.strokeColor;
       ctx.lineWidth = state.strokeWidth * (fontSize / 110);
-      ctx.strokeText(seg.text, cursorX, baselineY);
+      ctx.strokeText(seg.text, cursorX, 0);
       ctx.restore();
     }
 
-    // 3. 纵向质感渐变填充（普通词纯白微银渐变，高亮词金黄/警示红双色渐变）
+    // 3. 纵向质感渐变填充
     ctx.save();
-    const g = ctx.createLinearGradient(0, baselineY - fontSize * 0.5, 0, baselineY + fontSize * 0.5);
+    const g = ctx.createLinearGradient(0, -fontSize * 0.5, 0, fontSize * 0.5);
     if (seg.highlight) {
       g.addColorStop(0, state.highlightTop);
       g.addColorStop(1, state.highlightBottom);
     } else {
-      g.addColorStop(0, state.primaryColor);
+      g.addColorStop(0, lineColor || state.primaryColor);
       g.addColorStop(1, '#E4E4E7');
     }
     ctx.fillStyle = g;
-    ctx.fillText(seg.text, cursorX, baselineY);
+    ctx.fillText(seg.text, cursorX, 0);
     ctx.restore();
 
     cursorX += segW;
   }
+
+  return totalWidth;
 }
 
-function drawTrackedEnglishSubtitle(
+function measureEnglishSubtitleWidth(
   ctx: CanvasRenderingContext2D,
   text: string,
-  anchorX: number,
-  y: number,
+  fontSize: number
+): number {
+  if (!text.trim()) return 0;
+  ctx.save();
+  ctx.font = `600 ${fontSize}px "Arial Narrow", "Impact", "Segoe UI", sans-serif`;
+  const spacing = fontSize * 0.22;
+  const chars = Array.from(text.toUpperCase());
+  const totalW =
+    chars.reduce((s, c) => s + ctx.measureText(c).width, 0) +
+    spacing * Math.max(0, chars.length - 1);
+  ctx.restore();
+  return totalW;
+}
+
+function drawTrackedEnglishSubtitleCentered(
+  ctx: CanvasRenderingContext2D,
+  text: string,
   fontSize: number,
-  align: 'center' | 'left',
-  color = 'rgba(255, 255, 255, 0.86)'
-) {
-  if (!text.trim()) return;
+  color: string
+): number {
+  if (!text.trim()) return 0;
   const upper = text.toUpperCase();
   ctx.save();
   ctx.font = `600 ${fontSize}px "Arial Narrow", "Impact", "Segoe UI", sans-serif`;
@@ -598,48 +631,184 @@ function drawTrackedEnglishSubtitle(
   const widths = chars.map((c) => ctx.measureText(c).width);
   const totalW = widths.reduce((a, b) => a + b, 0) + spacing * Math.max(0, chars.length - 1);
 
-  let cx = align === 'center' ? anchorX - totalW / 2 : anchorX;
+  let cx = -totalW / 2;
   chars.forEach((ch, idx) => {
-    ctx.fillText(ch, cx, y);
+    ctx.fillText(ch, cx, 0);
     cx += widths[idx] + spacing;
   });
   ctx.restore();
+  return totalW;
 }
 
-function drawCapsuleBadge(
+function measureCapsuleBadge(
   ctx: CanvasRenderingContext2D,
   text: string,
-  anchorX: number,
-  centerY: number,
-  fontSize: number,
-  align: 'center' | 'left',
-  bgColor: string,
-  textColor: string
-) {
-  if (!text.trim()) return;
+  fontSize: number
+): { boxW: number; boxH: number } {
+  if (!text.trim()) return { boxW: 0, boxH: 0 };
   ctx.save();
   ctx.font = `800 ${fontSize}px "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif`;
   const textW = ctx.measureText(text).width;
+  ctx.restore();
   const padX = fontSize * 0.85;
-  const boxW = textW + padX * 2;
-  const boxH = fontSize * 1.65;
-  const bx = align === 'center' ? anchorX - boxW / 2 : anchorX;
-  const by = centerY - boxH / 2;
+  return {
+    boxW: textW + padX * 2,
+    boxH: fontSize * 1.65,
+  };
+}
+
+function drawCapsuleBadgeCentered(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  fontSize: number,
+  bgColor: string,
+  textColor: string,
+  borderRadius: number,
+  borderColor: string
+): { boxW: number; boxH: number } {
+  const { boxW, boxH } = measureCapsuleBadge(ctx, text, fontSize);
+  if (boxW === 0) return { boxW: 0, boxH: 0 };
+
+  ctx.save();
+  const bx = -boxW / 2;
+  const by = -boxH / 2;
+  const r = Math.min(boxH / 2, Math.max(0, borderRadius));
 
   ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
   ctx.shadowBlur = 14;
   ctx.shadowOffsetY = 4;
   ctx.fillStyle = bgColor;
   ctx.beginPath();
-  ctx.roundRect(bx, by, boxW, boxH, boxH * 0.26);
+  ctx.roundRect(bx, by, boxW, boxH, r);
   ctx.fill();
+
+  if (borderColor && borderColor !== 'transparent') {
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = borderColor;
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+  }
 
   ctx.shadowBlur = 0;
   ctx.fillStyle = textColor;
+  ctx.font = `800 ${fontSize}px "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif`;
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'center';
-  ctx.fillText(text, bx + boxW / 2, centerY + 1);
+  ctx.fillText(text, 0, 1);
   ctx.restore();
+
+  return { boxW, boxH };
+}
+
+function drawCoverCard(
+  ctx: CanvasRenderingContext2D,
+  card: CoverCard,
+  canvasW: number,
+  canvasH: number
+): LayerBounds {
+  const cx = canvasW * 0.5 + card.offsetX;
+  const cy = canvasH * 0.5 + card.offsetY;
+  const baseUnit = Math.min(canvasW, canvasH);
+  const mainFontSize = Math.round(baseUnit * 0.036 * card.scale);
+  const subFontSize = Math.round(mainFontSize * 0.62);
+
+  ctx.save();
+  ctx.font = `900 ${mainFontSize}px "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif`;
+  const mainW = ctx.measureText(card.text || ' ').width;
+  ctx.font = `700 ${subFontSize}px "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif`;
+  const subW = card.subText.trim() ? ctx.measureText(card.subText).width : 0;
+  ctx.restore();
+
+  const padX = Math.round(mainFontSize * 0.85);
+  const padY = Math.round(mainFontSize * 0.52);
+  const hasSub = Boolean(card.subText.trim());
+  const contentH = hasSub ? mainFontSize * 1.15 + subFontSize * 1.35 : mainFontSize * 1.15;
+  const boxW = Math.max(mainW, subW) + padX * 2;
+  const boxH = contentH + padY * 2;
+  const radius = Math.min(boxH / 2, card.borderRadius * card.scale);
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate((card.rotate * Math.PI) / 180);
+  ctx.globalAlpha = card.opacity;
+
+  const bx = -boxW / 2;
+  const by = -boxH / 2;
+
+  ctx.shadowColor = 'rgba(0,0,0,0.55)';
+  ctx.shadowBlur = 18;
+  ctx.shadowOffsetY = 6;
+
+  ctx.fillStyle = card.bgColor;
+  ctx.beginPath();
+  ctx.roundRect(bx, by, boxW, boxH, radius);
+  ctx.fill();
+
+  ctx.shadowBlur = 0;
+
+  // 便签模式顶部高光色条
+  if (card.styleVariant === 'note') {
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(bx, by, boxW, boxH, radius);
+    ctx.clip();
+    ctx.fillStyle = card.borderColor || '#F59E0B';
+    ctx.fillRect(bx, by, boxW, Math.max(6, Math.round(boxH * 0.1)));
+    ctx.restore();
+  }
+
+  // 数据卡左侧强调竖条
+  if (card.styleVariant === 'stat') {
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(bx, by, boxW, boxH, radius);
+    ctx.clip();
+    ctx.fillStyle = card.borderColor || '#F59E0B';
+    ctx.fillRect(bx, by, Math.max(8, Math.round(mainFontSize * 0.26)), boxH);
+    ctx.restore();
+  }
+
+  if (card.borderColor && card.borderColor !== 'transparent') {
+    ctx.strokeStyle = card.borderColor;
+    ctx.lineWidth = Math.max(2, 2.5 * card.scale);
+    ctx.beginPath();
+    ctx.roundRect(bx, by, boxW, boxH, radius);
+    ctx.stroke();
+  }
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = card.textColor;
+
+  if (hasSub) {
+    ctx.font = `700 ${subFontSize}px "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif`;
+    ctx.globalAlpha = card.opacity * 0.85;
+    ctx.fillText(card.subText, 0, -contentH * 0.25);
+    ctx.globalAlpha = card.opacity;
+    ctx.font = `900 ${mainFontSize}px "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif`;
+    ctx.fillText(card.text, 0, contentH * 0.22);
+  } else {
+    ctx.font = `900 ${mainFontSize}px "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif`;
+    ctx.fillText(card.text, 0, 1);
+  }
+
+  ctx.restore();
+
+  const rad = Math.abs((card.rotate * Math.PI) / 180);
+  const cos = Math.abs(Math.cos(rad));
+  const sin = Math.abs(Math.sin(rad));
+  const rotW = boxW * cos + boxH * sin;
+  const rotH = boxW * sin + boxH * cos;
+  const pad = 10;
+
+  return {
+    id: `card:${card.id}`,
+    label: `卡片·${(card.text || '新卡片').slice(0, 6)}`,
+    x: cx - rotW / 2 - pad,
+    y: cy - rotH / 2 - pad,
+    width: rotW + pad * 2,
+    height: rotH + pad * 2,
+  };
 }
 
 function drawSafeZoneOverlay(
@@ -656,7 +825,6 @@ function drawSafeZoneOverlay(
   ctx.fillStyle = 'rgba(56, 189, 248, 0.9)';
 
   if (ratio === '3:4') {
-    // 抖音网格安全区：底部10%点赞/角标提示
     ctx.strokeRect(w * 0.04, h * 0.05, w * 0.92, h * 0.85);
     ctx.fillStyle = 'rgba(239, 68, 68, 0.22)';
     ctx.fillRect(0, h * 0.89, w * 0.42, h * 0.11);
@@ -669,7 +837,6 @@ function drawSafeZoneOverlay(
     ctx.fillStyle = '#FCA5A5';
     ctx.fillText('时长角标避让', w * 0.85, h * 0.925);
   } else if (ratio === '4:3') {
-    // B站 4:3 中的 16:9 居中安全带（高度 75%）
     const bandTop = h * 0.125;
     const bandH = h * 0.75;
     ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
@@ -680,7 +847,6 @@ function drawSafeZoneOverlay(
     ctx.fillStyle = '#FDE047';
     ctx.fillText('B站 16:9 居中安全带（文字与人脸请留在此框内）', 40, bandTop + 34);
   } else if (ratio === '9:16') {
-    // 顶部11% & 底部17% & 右下点赞栏
     ctx.fillStyle = 'rgba(239, 68, 68, 0.2)';
     ctx.fillRect(0, 0, w, h * 0.11);
     ctx.fillRect(0, h * 0.82, w, h * 0.18);
@@ -693,19 +859,44 @@ function drawSafeZoneOverlay(
   ctx.restore();
 }
 
+function makeRotatedBounds(
+  id: InteractiveLayerId,
+  label: string,
+  cx: number,
+  cy: number,
+  rawW: number,
+  rawH: number,
+  deg: number,
+  padX = 16,
+  padY = 12
+): LayerBounds {
+  const rad = (deg * Math.PI) / 180;
+  const cos = Math.abs(Math.cos(rad));
+  const sin = Math.abs(Math.sin(rad));
+  const rotW = rawW * cos + rawH * sin;
+  const rotH = rawW * sin + rawH * cos;
+  return {
+    id,
+    label,
+    x: cx - rotW / 2 - padX,
+    y: cy - rotH / 2 - padY,
+    width: rotW + padX * 2,
+    height: rotH + padY * 2,
+  };
+}
+
 export interface RenderOptions {
   includeSafeZones?: boolean;
 }
 
 /**
- * 核心画布渲染函数：自动适配 3:4 / 16:9 / 4:3 / 9:16 四大画幅与 12 套小Lin说模板
+ * 核心画布渲染函数：独立绘制每个小标题、胶囊、自由卡片与人物，并按叠放顺序返回交互包围盒列表
  */
 export async function renderCoverToCanvas(
   canvas: HTMLCanvasElement,
   state: CoverState,
   options: RenderOptions = {}
-): Promise<LayerBoundsMap> {
-  const emptyBounds: LayerBoundsMap = { title: null, subject: null, secondary: null };
+): Promise<LayerBounds[]> {
   const spec = ASPECT_RATIOS[state.aspectRatio];
   const w = spec.width;
   const h = spec.height;
@@ -713,15 +904,15 @@ export async function renderCoverToCanvas(
   if (canvas.height !== h) canvas.height = h;
 
   const ctx = canvas.getContext('2d');
-  if (!ctx) return emptyBounds;
+  if (!ctx) return [];
 
   const tpl = TEMPLATE_MAP[state.templateId];
   const isHorizontal = state.aspectRatio === '16:9' || state.aspectRatio === '4:3';
-  const bounds: LayerBoundsMap = { title: null, subject: null, secondary: null };
+  const orderedBounds: LayerBounds[] = [];
 
   ctx.clearRect(0, 0, w, h);
 
-  // 1. 如果是 AI 整图直出模式且已有 AI 结果，直接整图绘制 + 可选微调文字
+  // 1. 如果是 AI 整图直出模式且已有 AI 结果，直接整图绘制
   if (state.bgMode === 'ai-full' && state.aiGeneratedUrl) {
     try {
       const aiImg = await loadImageCached(state.aiGeneratedUrl);
@@ -729,7 +920,7 @@ export async function renderCoverToCanvas(
       if (options.includeSafeZones && state.showSafeZones) {
         drawSafeZoneOverlay(ctx, state.aspectRatio, w, h);
       }
-      return emptyBounds;
+      return orderedBounds;
     } catch {
       // 降级回标准模式
     }
@@ -767,7 +958,6 @@ export async function renderCoverToCanvas(
     );
   }
 
-  // 背景压暗与文字安全暗幕（不抠图现场模式默认加更稳的顶部或一侧渐变暗幕）
   if (state.bgDimStrength > 0) {
     ctx.fillStyle = `rgba(0, 0, 0, ${state.bgDimStrength})`;
     ctx.fillRect(0, 0, w, h);
@@ -830,7 +1020,6 @@ export async function renderCoverToCanvas(
     textAlign = 'center';
     textAnchorX = (flip ? w * 0.68 : w * 0.32) + state.titleOffsetX;
     textCenterY = h * 0.5 + state.titleOffsetY;
-    // B站 4:3 内置 16:9 安全带（Y = 0.125 ~ 0.875）
     subjectCenterX = (flip ? w * 0.25 : w * 0.75) + state.subjectOffsetX;
     subjectBottomY = h * 0.94 + state.subjectOffsetY;
     subjectHeight = h * 0.74 * state.subjectScale;
@@ -840,7 +1029,7 @@ export async function renderCoverToCanvas(
     secondaryHeight = h * 0.7 * state.secondaryScale;
   }
 
-  // 4. 绘制副人物 / 道具（如大佬、嘉宾、产品图，位于主人物后层）
+  // 4. 绘制副人物 / 道具
   if (state.secondaryUrl) {
     try {
       const secImg = await loadImageCached(state.secondaryUrl);
@@ -853,17 +1042,17 @@ export async function renderCoverToCanvas(
         state,
         true
       );
-      bounds.secondary = {
+      orderedBounds.push({
         id: 'secondary',
         label: '副人物 / 道具',
         ...secRect,
-      };
+      });
     } catch {
       // 忽略加载失败
     }
   }
 
-  // 5. 绘制主人物（或实地纪实不抠图全屏底图）
+  // 5. 绘制主人物
   const activeSubjectUrl =
     state.useCutout && state.subjectCutoutUrl
       ? state.subjectCutoutUrl
@@ -872,21 +1061,24 @@ export async function renderCoverToCanvas(
   try {
     const subjImg = await loadImageCached(activeSubjectUrl);
     if (!state.useCutout && state.subjectOriginalUrl) {
-      // 实拍纪实模式：整幅铺满照片 + 顶部/文字侧渐变暗幕保护文字清晰度
       ctx.save();
       ctx.filter = `brightness(${state.subjectBrightness}) contrast(${state.subjectContrast})`;
       drawImageCover(ctx, subjImg, 0, 0, w, h);
       ctx.restore();
 
       const scrim = isHorizontal
-        ? ctx.createLinearGradient(state.layoutFlip ? w : 0, 0, state.layoutFlip ? w * 0.3 : w * 0.7, 0)
+        ? ctx.createLinearGradient(
+            state.layoutFlip ? w : 0,
+            0,
+            state.layoutFlip ? w * 0.3 : w * 0.7,
+            0
+          )
         : ctx.createLinearGradient(0, 0, 0, h * 0.55);
       scrim.addColorStop(0, 'rgba(0, 0, 0, 0.72)');
       scrim.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = scrim;
       ctx.fillRect(0, 0, w, h);
     } else {
-      // 主人物背后微弱光晕锚点
       const halo = ctx.createRadialGradient(
         subjectCenterX,
         subjectBottomY - subjectHeight * 0.55,
@@ -909,17 +1101,17 @@ export async function renderCoverToCanvas(
         state,
         false
       );
-      bounds.subject = {
+      orderedBounds.push({
         id: 'subject',
         label: '主人物',
         ...subjRect,
-      };
+      });
     }
   } catch {
     // 忽略人物渲染异常
   }
 
-  // 四周电影暗角（Vignette）
+  // 四周电影暗角
   if (state.bgVignetteStrength > 0) {
     const vig = ctx.createRadialGradient(
       w * 0.5,
@@ -935,154 +1127,190 @@ export async function renderCoverToCanvas(
     ctx.fillRect(0, 0, w, h);
   }
 
-  // 6. 绘制三层小Lin式标题系统（L0 英文微标 + L1 引子 + L2 爆点核心词 + L3 追问胶囊）
-  const baseFontSize = (isHorizontal ? Math.min(w * 0.088, 165) : w * 0.135) * state.titleScale;
+  // 6. 独立绘制 L0 英文微标 / L1 第1行 / L2 第2行 / L3 胶囊卡片
+  const baseFontSize =
+    (isHorizontal ? Math.min(w * 0.088, 165) : w * 0.135) * state.titleScale;
   const line1Len = Math.max(1, state.line1.trim().length);
   const line2Len = Math.max(1, state.line2.trim().length);
-
-  // 根据字数自适应缩小防止溢边
   const maxTextWidth = isHorizontal ? w * 0.48 : w * 0.88;
-  const line1Size = Math.min(baseFontSize * 0.72, (maxTextWidth / Math.max(3, line1Len)) * 1.15);
-  const line2Size = Math.min(baseFontSize * 1.12, (maxTextWidth / Math.max(3, line2Len)) * 1.18);
+
+  const line1BaseSize = Math.min(
+    baseFontSize * 0.72,
+    (maxTextWidth / Math.max(3, line1Len)) * 1.15
+  );
+  const line2BaseSize = Math.min(
+    baseFontSize * 1.12,
+    (maxTextWidth / Math.max(3, line2Len)) * 1.18
+  );
 
   const fontFamily = getFontFamily(state.fontStyle);
-  const enSize = Math.max(16, Math.round(line2Size * 0.17));
-  const badgeSize = Math.max(20, Math.round(line2Size * 0.24));
+  const enBaseSize = Math.max(16, Math.round(line2BaseSize * 0.17));
+  const badgeBaseSize = Math.max(20, Math.round(line2BaseSize * 0.24));
 
-  ctx.save();
-  ctx.translate(textAnchorX, textCenterY);
-  ctx.rotate((state.tiltDeg * Math.PI) / 180);
-
-  // 专栏风 T12 把胶囊放在最顶部；其他模板放标题下方
   const isColumnBadgeTop = state.templateId === 'T12';
+  const hasEn = state.showEnSubtitle && Boolean(state.enSubtitle.trim());
+  const hasL1 = Boolean(state.line1.trim());
+  const hasL2 = Boolean(state.line2.trim());
+  const hasBadge = state.showBadge && Boolean(state.badgeText.trim());
+
   const blockH =
-    (state.showEnSubtitle ? enSize * 1.4 : 0) +
-    (state.line1 ? line1Size * 1.05 : 0) +
-    (state.line2 ? line2Size * 1.08 : 0) +
-    (state.showBadge && state.badgeText ? badgeSize * 2.0 : 0);
+    (hasEn ? enBaseSize * 1.4 : 0) +
+    (hasL1 ? line1BaseSize * 1.05 : 0) +
+    (hasL2 ? line2BaseSize * 1.08 : 0) +
+    (hasBadge ? badgeBaseSize * 2.0 : 0);
+
+  const tiltRad = (state.tiltDeg * Math.PI) / 180;
+  const tiltCos = Math.cos(tiltRad);
+  const tiltSin = Math.sin(tiltRad);
+
+  const toWorldCenter = (
+    localW: number,
+    localCenterY: number,
+    tf: ElementTransform
+  ) => {
+    const localCenterX = textAlign === 'center' ? 0 : localW / 2;
+    const baseX = textAnchorX + localCenterX * tiltCos - localCenterY * tiltSin;
+    const baseY = textCenterY + localCenterX * tiltSin + localCenterY * tiltCos;
+    return {
+      cx: baseX + tf.offsetX,
+      cy: baseY + tf.offsetY,
+      deg: state.tiltDeg + tf.rotate,
+    };
+  };
 
   let curY = -blockH / 2;
 
-  if (isColumnBadgeTop && state.showBadge && state.badgeText) {
-    drawCapsuleBadge(
+  const drawBadgeElement = (localCenterY: number) => {
+    const tf = state.badgeTransform;
+    const fSize = badgeBaseSize * tf.scale;
+    const { boxW, boxH } = measureCapsuleBadge(ctx, state.badgeText, fSize);
+    const { cx, cy, deg } = toWorldCenter(boxW / Math.max(0.2, tf.scale), localCenterY, tf);
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate((deg * Math.PI) / 180);
+    drawCapsuleBadgeCentered(
       ctx,
       state.badgeText,
-      0,
-      curY + badgeSize * 0.85,
-      badgeSize,
-      textAlign,
+      fSize,
       state.badgeBg,
-      state.badgeTextColor
+      state.badgeTextColor,
+      state.badgeBorderRadius * tf.scale,
+      state.badgeBorderColor
     );
-    curY += badgeSize * 2.1;
+    ctx.restore();
+
+    orderedBounds.push(
+      makeRotatedBounds('badge', '胶囊标签', cx, cy, boxW, boxH, deg, 10, 8)
+    );
+  };
+
+  if (isColumnBadgeTop && hasBadge) {
+    drawBadgeElement(curY + badgeBaseSize * 0.85);
+    curY += badgeBaseSize * 2.1;
   }
 
-  if (state.showEnSubtitle && state.enSubtitle.trim()) {
-    drawTrackedEnglishSubtitle(
-      ctx,
-      state.enSubtitle,
-      0,
-      curY + enSize * 0.6,
-      enSize,
-      textAlign,
-      state.templateId === 'T08' ? '#0F172A' : 'rgba(255,255,255,0.88)'
+  if (hasEn) {
+    const tf = state.enSubtitleTransform;
+    const fSize = enBaseSize * tf.scale;
+    const rawW = measureEnglishSubtitleWidth(ctx, state.enSubtitle, fSize);
+    const { cx, cy, deg } = toWorldCenter(
+      rawW / Math.max(0.2, tf.scale),
+      curY + enBaseSize * 0.6,
+      tf
     );
-    curY += enSize * 1.55;
+    const color =
+      state.enSubtitleColor ||
+      (state.templateId === 'T08' ? '#0F172A' : 'rgba(255,255,255,0.88)');
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate((deg * Math.PI) / 180);
+    drawTrackedEnglishSubtitleCentered(ctx, state.enSubtitle, fSize, color);
+    ctx.restore();
+
+    orderedBounds.push(
+      makeRotatedBounds('enSubtitle', 'L0 英文微标', cx, cy, rawW, fSize * 1.4, deg, 12, 8)
+    );
+    curY += enBaseSize * 1.55;
   }
 
-  if (state.line1.trim()) {
-    drawStyledHeadlineLine(
+  if (hasL1) {
+    const tf = state.line1Transform;
+    const fSize = line1BaseSize * tf.scale;
+    const rawW = measureHeadlineWidth(ctx, state.line1, fSize, fontFamily);
+    const { cx, cy, deg } = toWorldCenter(
+      rawW / Math.max(0.2, tf.scale),
+      curY + line1BaseSize * 0.5,
+      tf
+    );
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate((deg * Math.PI) / 180);
+    drawStyledHeadlineCentered(
       ctx,
       state.line1,
       state.highlightWords,
-      0,
-      curY + line1Size * 0.5,
-      line1Size,
+      state.line1Color || state.primaryColor,
+      fSize,
       fontFamily,
-      textAlign,
       state
     );
-    curY += line1Size * 1.04;
+    ctx.restore();
+
+    orderedBounds.push(
+      makeRotatedBounds('line1', 'L1 第1行标题', cx, cy, rawW, fSize * 1.05, deg, 14, 8)
+    );
+    curY += line1BaseSize * 1.04;
   }
 
-  if (state.line2.trim()) {
-    drawStyledHeadlineLine(
+  if (hasL2) {
+    const tf = state.line2Transform;
+    const fSize = line2BaseSize * tf.scale;
+    const rawW = measureHeadlineWidth(ctx, state.line2, fSize, fontFamily);
+    const { cx, cy, deg } = toWorldCenter(
+      rawW / Math.max(0.2, tf.scale),
+      curY + line2BaseSize * 0.52,
+      tf
+    );
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate((deg * Math.PI) / 180);
+    drawStyledHeadlineCentered(
       ctx,
       state.line2,
       state.highlightWords,
-      0,
-      curY + line2Size * 0.52,
-      line2Size,
+      state.line2Color || state.primaryColor,
+      fSize,
       fontFamily,
-      textAlign,
       state
     );
-    curY += line2Size * 1.15;
-  }
+    ctx.restore();
 
-  if (!isColumnBadgeTop && state.showBadge && state.badgeText.trim()) {
-    drawCapsuleBadge(
-      ctx,
-      state.badgeText,
-      0,
-      curY + badgeSize * 0.85,
-      badgeSize,
-      textAlign,
-      state.badgeBg,
-      state.badgeTextColor
+    orderedBounds.push(
+      makeRotatedBounds('line2', 'L2 第2行标题', cx, cy, rawW, fSize * 1.05, deg, 16, 10)
     );
+    curY += line2BaseSize * 1.15;
   }
 
-  ctx.restore();
-
-  // 计算标题块真实外接包围盒供画布拖拽/缩放交互
-  let maxTextW = 0;
-  ctx.save();
-  if (state.line1.trim()) {
-    ctx.font = `900 ${line1Size}px ${fontFamily}`;
-    maxTextW = Math.max(maxTextW, ctx.measureText(state.line1).width);
-  }
-  if (state.line2.trim()) {
-    ctx.font = `900 ${line2Size}px ${fontFamily}`;
-    maxTextW = Math.max(maxTextW, ctx.measureText(state.line2).width);
-  }
-  if (state.showEnSubtitle && state.enSubtitle.trim()) {
-    ctx.font = `600 ${enSize}px "Arial Narrow", "Impact", "Segoe UI", sans-serif`;
-    const chars = Array.from(state.enSubtitle.toUpperCase());
-    const enW =
-      chars.reduce((s, c) => s + ctx.measureText(c).width, 0) +
-      enSize * 0.22 * Math.max(0, chars.length - 1);
-    maxTextW = Math.max(maxTextW, enW);
-  }
-  if (state.showBadge && state.badgeText.trim()) {
-    ctx.font = `800 ${badgeSize}px "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif`;
-    maxTextW = Math.max(maxTextW, ctx.measureText(state.badgeText).width + badgeSize * 1.7);
-  }
-  ctx.restore();
-
-  if (maxTextW > 0 && blockH > 0) {
-    const padX = 28;
-    const padY = 20;
-    const boxW = maxTextW + padX * 2;
-    const boxH = blockH + padY * 2;
-    const boxX = textAlign === 'center' ? textAnchorX - boxW / 2 : textAnchorX - padX;
-    const boxY = textCenterY - boxH / 2;
-    bounds.title = {
-      id: 'title',
-      label: '标题文字',
-      x: boxX,
-      y: boxY,
-      width: boxW,
-      height: boxH,
-    };
+  if (!isColumnBadgeTop && hasBadge) {
+    drawBadgeElement(curY + badgeBaseSize * 0.85);
   }
 
-  // 7. 安全区参考线（仅预览时绘制，导出强制关闭）
+  // 7. 绘制自由贴纸/要点/数据卡片
+  for (const card of state.cards) {
+    const cardBounds = drawCoverCard(ctx, card, w, h);
+    orderedBounds.push(cardBounds);
+  }
+
+  // 8. 安全区参考线（仅预览时绘制）
   if (options.includeSafeZones && state.showSafeZones) {
     drawSafeZoneOverlay(ctx, state.aspectRatio, w, h);
   }
 
-  return bounds;
+  return orderedBounds;
 }
 
 export async function exportSingleCover(
@@ -1111,6 +1339,18 @@ export async function exportSingleCover(
   a.download = `${safeName}_${state.templateId}_${state.aspectRatio.replace(':', 'x')}.${ext}`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+export async function renderCoverToDataUrl(
+  state: CoverState,
+  ratio?: AspectRatioKey,
+  format: 'png' | 'jpeg' = 'png'
+): Promise<string> {
+  const offCanvas = document.createElement('canvas');
+  const nextState = ratio ? { ...state, aspectRatio: ratio } : state;
+  await renderCoverToCanvas(offCanvas, nextState, { includeSafeZones: false });
+  const mime = format === 'jpeg' ? 'image/jpeg' : 'image/png';
+  return offCanvas.toDataURL(mime, 0.95);
 }
 
 export async function exportAllRatiosZip(

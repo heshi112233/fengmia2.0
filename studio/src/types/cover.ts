@@ -90,7 +90,6 @@ export interface TemplateConfig {
   defaultUseCutout: boolean;
   defaultAlign: 'center' | 'left';
   subjectSideDefault: 'center' | 'left' | 'right';
-  /** 颜色配置 */
   primaryColor: string;
   highlightTop: string;
   highlightBottom: string;
@@ -100,19 +99,42 @@ export interface TemplateConfig {
   badgeTextColor: string;
   bgBaseColor: string;
   bgAccentColor: string;
-  /** 演示默认标题 */
   demoRawTitle: string;
   demoLine1: string;
   demoLine2: string;
   demoEnSubtitle: string;
   demoHighlightWords: string;
   demoBadgeText: string;
-  /** AI 提示词骨架 */
   aiBgPrompt: string;
   aiFullPrompt: string;
 }
 
 export type BackgroundMode = 'procedural' | 'custom' | 'ai-bg' | 'ai-full';
+
+export interface ElementTransform {
+  offsetX: number;
+  offsetY: number;
+  scale: number;
+  rotate: number;
+}
+
+export type CardStyleVariant = 'pill' | 'note' | 'stat';
+
+export interface CoverCard {
+  id: string;
+  text: string;
+  subText: string;
+  styleVariant: CardStyleVariant;
+  offsetX: number;
+  offsetY: number;
+  scale: number;
+  rotate: number;
+  bgColor: string;
+  textColor: string;
+  borderColor: string;
+  borderRadius: number;
+  opacity: number;
+}
 
 export interface CoverState {
   aspectRatio: AspectRatioKey;
@@ -120,7 +142,7 @@ export interface CoverState {
   showSafeZones: boolean;
   layoutFlip: boolean;
 
-  /** 标题层 */
+  /** 标题文字内容 */
   rawTitleInput: string;
   line1: string;
   line2: string;
@@ -130,41 +152,55 @@ export interface CoverState {
   showBadge: boolean;
   showEnSubtitle: boolean;
 
-  /** 字体与版式微调 */
+  /** 全局标题字体与整体微调 */
   fontStyle: FontStyleType;
-  titleScale: number; // 0.45 - 2.0
-  tiltDeg: number; // -10 - 6
-  titleOffsetX: number; // -450 - 450
-  titleOffsetY: number; // -450 - 450
+  titleScale: number;
+  tiltDeg: number;
+  titleOffsetX: number;
+  titleOffsetY: number;
   primaryColor: string;
   highlightTop: string;
   highlightBottom: string;
   strokeColor: string;
-  strokeWidth: number; // 0 - 16
+  strokeWidth: number;
   badgeBg: string;
   badgeTextColor: string;
+
+  /** 各小标题与胶囊独立位置、大小、旋转与专属样式 */
+  enSubtitleTransform: ElementTransform;
+  enSubtitleColor: string;
+  line1Transform: ElementTransform;
+  line1Color: string;
+  line2Transform: ElementTransform;
+  line2Color: string;
+  badgeTransform: ElementTransform;
+  badgeBorderRadius: number;
+  badgeBorderColor: string;
+
+  /** 可自由增删的交互卡片/贴纸 */
+  cards: CoverCard[];
 
   /** 主人物图层 */
   subjectOriginalUrl: string | null;
   subjectCutoutUrl: string | null;
   useCutout: boolean;
-  subjectScale: number; // 0.6 - 1.6
-  subjectOffsetX: number; // -300 - 300
-  subjectOffsetY: number; // -200 - 300
-  subjectBrightness: number; // 0.75 - 1.35
-  subjectContrast: number; // 0.8 - 1.35
+  subjectScale: number;
+  subjectOffsetX: number;
+  subjectOffsetY: number;
+  subjectBrightness: number;
+  subjectContrast: number;
   rimLightEnabled: boolean;
   rimLightColor: string;
-  rimLightStrength: number; // 0 - 40
-  bottomFadeStrength: number; // 0 - 1
+  rimLightStrength: number;
+  bottomFadeStrength: number;
 
-  /** 副人物/大佬/道具图层（T02/T03/T12等） */
+  /** 副人物/大佬/道具图层 */
   secondaryUrl: string | null;
-  secondaryScale: number; // 0.5 - 1.6
-  secondaryOffsetX: number; // -400 - 400
-  secondaryOffsetY: number; // -300 - 300
+  secondaryScale: number;
+  secondaryOffsetX: number;
+  secondaryOffsetY: number;
   secondaryDesaturate: boolean;
-  secondaryOpacity: number; // 0.2 - 1
+  secondaryOpacity: number;
 
   /** 背景图层 */
   bgMode: BackgroundMode;
@@ -172,13 +208,20 @@ export interface CoverState {
   aiGeneratedUrl: string | null;
   bgBaseColor: string;
   bgAccentColor: string;
-  bgDimStrength: number; // 0 - 0.85
-  bgVignetteStrength: number; // 0 - 0.95
+  bgDimStrength: number;
+  bgVignetteStrength: number;
   bgDecorPattern: boolean;
   bgSeed: number;
 }
 
-export type InteractiveLayerId = 'title' | 'subject' | 'secondary';
+export type InteractiveLayerId =
+  | 'enSubtitle'
+  | 'line1'
+  | 'line2'
+  | 'badge'
+  | 'subject'
+  | 'secondary'
+  | `card:${string}`;
 
 export interface LayerBounds {
   id: InteractiveLayerId;
@@ -188,8 +231,6 @@ export interface LayerBounds {
   width: number;
   height: number;
 }
-
-export type LayerBoundsMap = Record<InteractiveLayerId, LayerBounds | null>;
 
 export type AiProviderType =
   | 'openai-compatible'
@@ -205,4 +246,32 @@ export interface AiProviderConfig {
   customHeadersJson: string;
   customBodyTemplate: string;
   customResponsePath: string;
+}
+
+/** AI 接管指令协议 */
+export interface StudioCommand {
+  id?: string;
+  source?: string;
+  type:
+    | 'PATCH_STATE'
+    | 'SET_COVER'
+    | 'SET_TEMPLATE'
+    | 'SET_ASPECT_RATIO'
+    | 'SMART_PARSE_TITLE'
+    | 'ADJUST_ELEMENT'
+    | 'ADD_CARD'
+    | 'UPDATE_CARD'
+    | 'REMOVE_CARD'
+    | 'SET_IMAGE'
+    | 'RESET_LAYOUT'
+    | 'EXPORT_IMAGE';
+  payload?: Record<string, unknown>;
+}
+
+export interface AgentLogItem {
+  id: string;
+  time: string;
+  source: string;
+  summary: string;
+  ok: boolean;
 }

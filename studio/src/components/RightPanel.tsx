@@ -15,7 +15,9 @@ import {
   BackgroundMode,
   CoverState,
   FontStyleType,
+  InteractiveLayerId,
 } from '../types/cover';
+import { ElementInspector } from './ElementInspector';
 import {
   buildAiPrompt,
   buildSkillRecipeText,
@@ -27,6 +29,8 @@ import {
 
 interface RightPanelProps {
   state: CoverState;
+  selectedLayer: InteractiveLayerId | null;
+  onSelectLayer: (layer: InteractiveLayerId | null) => void;
   onUpdate: (patch: Partial<CoverState>) => void;
   onUploadCustomBg: (file: File) => void;
 }
@@ -63,6 +67,8 @@ const PROVIDER_PRESETS: Record<
 
 export const RightPanel: React.FC<RightPanelProps> = ({
   state,
+  selectedLayer,
+  onSelectLayer,
   onUpdate,
   onUploadCustomBg,
 }) => {
@@ -157,6 +163,13 @@ export const RightPanel: React.FC<RightPanelProps> = ({
       <div className="flex-1 overflow-y-auto p-3.5 space-y-5">
         {tab === 'style' ? (
           <>
+            <ElementInspector
+              state={state}
+              selectedLayer={selectedLayer}
+              onSelectLayer={onSelectLayer}
+              onUpdate={onUpdate}
+            />
+
             {/* 字体与标题精调 */}
             <section className="space-y-3">
               <h3 className="text-xs font-bold text-zinc-300">字体与标题版式</h3>

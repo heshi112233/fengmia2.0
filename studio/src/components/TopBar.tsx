@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  Bot,
   Download,
   Eye,
   EyeOff,
@@ -18,6 +19,9 @@ interface TopBarProps {
   onExportSingle: () => void;
   onExportAllZip: () => void;
   isExporting: boolean;
+  takeoverEnabled: boolean;
+  bridgeConnected: boolean;
+  onOpenTakeoverModal: () => void;
 }
 
 const RATIO_ORDER: AspectRatioKey[] = ['3:4', '16:9', '4:3', '9:16'];
@@ -32,6 +36,9 @@ export const TopBar: React.FC<TopBarProps> = ({
   onExportSingle,
   onExportAllZip,
   isExporting,
+  takeoverEnabled,
+  bridgeConnected,
+  onOpenTakeoverModal,
 }) => {
   return (
     <header className="h-14 shrink-0 border-b border-zinc-800 bg-zinc-900/90 backdrop-blur px-4 flex items-center justify-between gap-3">
@@ -84,6 +91,24 @@ export const TopBar: React.FC<TopBarProps> = ({
 
       {/* 右侧导出与安全区 */}
       <div className="flex items-center gap-2">
+        <button
+          onClick={onOpenTakeoverModal}
+          data-agent-action="open-takeover"
+          title="查看并配置 AI 接管接口（支持 Antigravity / GPT / MCP）"
+          className={`px-2.5 py-1.5 rounded-lg text-xs border transition flex items-center gap-1.5 ${
+            bridgeConnected
+              ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+              : takeoverEnabled
+              ? 'bg-amber-500/10 border-amber-500/35 text-amber-300'
+              : 'bg-zinc-800/60 border-zinc-700 text-zinc-400 hover:text-zinc-200'
+          }`}
+        >
+          <Bot className="w-3.5 h-3.5" />
+          <span className="hidden lg:inline">
+            {bridgeConnected ? 'AI接管在线' : 'AI接管'}
+          </span>
+        </button>
+
         <button
           onClick={onToggleSafeZones}
           title="预览时显示抖音/B站安全线（导出时自动隐藏）"
