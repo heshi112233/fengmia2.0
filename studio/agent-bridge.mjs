@@ -11,6 +11,8 @@ let latestSnapshot = {
   appName: '鹤诗的封面制作工坊',
   takeoverCode: '',
   requireCode: true,
+  computeMode: 'cloud-first',
+  currentTemplatePrompt: null,
   activeAgentName: '',
   activeAgentAt: 0,
   state: null,
@@ -67,6 +69,13 @@ function readJsonBody(req) {
 
 function isBrowserOnline() {
   return Date.now() - latestSnapshot.lastHeartbeatAt < 10000;
+}
+
+function getComputePolicyText(mode) {
+  if (mode === 'cloud-first') {
+    return '当前策略：桌面端 AI 云端算力为主（cloud-first）。请优先由云端大模型直接精炼双行标题、英文微标与卡片，并优先调用云端图像算力生成大片底图(ai-bg)/整图(ai-full)或云端人像抠图(subject-cutout)后注入工坊，释放本机浏览器算力。';
+  }
+  return '当前策略：本地浏览器渲染为主（local-first）。优先利用工坊程序化商业底图与本地浏览器 WASM 自动人像抠图完成制作。';
 }
 
 function verifyTakeoverCode(req, urlObj, body = {}) {
@@ -134,6 +143,17 @@ function localFileToDataUrl(filePath) {
   return `data:${mime};base64,${buf.toString('base64')}`;
 }
 
+async function remoteUrlToDataUrl(remoteUrl) {
+  const res = await fetch(remoteUrl);
+  if (!res.ok) {
+    throw new Error(`下载远端图片失败: HTTP ${res.status}`);
+  }
+  const ct = (res.headers.get('content-type') || 'image/png').split(';')[0].trim();
+  const arrBuf = await res.arrayBuffer();
+  const buf = Buffer.from(arrBuf);
+  return `data:${ct};base64,${buf.toString('base64')}`;
+}
+
 function saveDataUrlToFile(dataUrl, savePath) {
   const match = /^data:([^;]+);base64,(.+)$/.exec(dataUrl);
   if (!match) {
@@ -165,6 +185,7 @@ const server = http.createServer(async (req, res) => {
         bridgePort: PORT,
         browserOnline: isBrowserOnline(),
         requireCode: latestSnapshot.requireCode,
+        computeMode: latestSnapshot.computeMode,
         activeAgentName:
           Date.now() - latestSnapshot.activeAgentAt < 10 * 60 * 1000
             ? latestSnapshot.activeAgentName
@@ -207,7 +228,7 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    // 3. 浏览器端上报状态与动态口令配置
+    // 3. 浏览器端上报状态、动态口令与云端提示词骨架
     if (req.method === 'POST' && pathname === '/api/bridge/state') {
       const body = await readJsonBody(req);
       latestSnapshot = {
@@ -222,6 +243,14 @@ const server = http.createServer(async (req, res) => {
           body.requireCode !== undefined
             ? Boolean(body.requireCode)
             : latestSnapshot.requireCode,
+        computeMode:
+          body.computeMode !== undefined
+            ? String(body.computeMode)
+            : latestSnapshot.computeMode,
+        currentTemplatePrompt:
+          body.currentTemplatePrompt !== undefined
+            ? body.currentTemplatePrompt
+            : latestSnapshot.currentTemplatePrompt,
         state: body.state ?? latestSnapshot.state,
         bounds: body.bounds ?? latestSnapshot.bounds,
         templates: body.templates ?? latestSnapshot.templates,
@@ -260,7 +289,7 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    // 5. 外部 AI 握手接入（校验接管口令并通知界面显示接管中）
+    // 5. 外部 AI 握手接入（校验口令并返回算力策略与当前云端生图提示词骨架）
     if (req.method === 'POST' && pathname === '/api/handshake') {
       const body = await readJsonBody(req);
       if (!verifyTakeoverCode(req, urlObj, body)) {
@@ -281,12 +310,12 @@ const server = http.createServer(async (req, res) => {
             {
               type: 'HANDSHAKE',
               source: agentName,
-              payload: { agentName },
+              payload: { agentName, computeMode: latestSnapshot.computeMode },
             },
             5000
           );
         } catch {
-          // 浏览器通知失败不影响握手返回状态
+          // 忽略通知失败
         }
       }
 
@@ -295,6 +324,9 @@ const server = http.createServer(async (req, res) => {
         message: `握手成功！${agentName} 已接管「鹤诗的封面制作工坊」`,
         browserOnline: isBrowserOnline(),
         activeAgentName: agentName,
+        computeMode: latestSnapshot.computeMode,
+        computePolicy: getComputePolicyText(latestSnapshot.computeMode),
+        currentTemplatePrompt: latestSnapshot.currentTemplatePrompt,
         state: latestSnapshot.state,
         bounds: latestSnapshot.bounds,
         templates: latestSnapshot.templates,
@@ -315,6 +347,9 @@ const server = http.createServer(async (req, res) => {
         ok: true,
         browserOnline: isBrowserOnline(),
         lastHeartbeatAt: latestSnapshot.lastHeartbeatAt,
+        computeMode: latestSnapshot.computeMode,
+        computePolicy: getComputePolicyText(latestSnapshot.computeMode),
+        currentTemplatePrompt: latestSnapshot.currentTemplatePrompt,
         state: latestSnapshot.state,
         bounds: latestSnapshot.bounds,
         templates: latestSnapshot.templates,
@@ -322,7 +357,7 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    // 7. 外部 AI 下发操控指令
+    // 7. 外部 AI 下发操控指令（支持 localPath 与 remoteUrl 自动代拉防跨域）
     if (req.method === 'POST' && pathname === '/api/command') {
       const cmd = await readJsonBody(req);
       if (!verifyTakeoverCode(req, urlObj, cmd)) {
@@ -342,9 +377,14 @@ const server = http.createServer(async (req, res) => {
         latestSnapshot.activeAgentAt = Date.now();
       }
 
-      if (cmd.type === 'SET_IMAGE' && cmd.payload?.localPath && !cmd.payload?.url) {
-        const dataUrl = localFileToDataUrl(String(cmd.payload.localPath));
-        cmd.payload = { ...cmd.payload, url: dataUrl };
+      if (cmd.type === 'SET_IMAGE' && !cmd.payload?.url) {
+        if (cmd.payload?.localPath) {
+          const dataUrl = localFileToDataUrl(String(cmd.payload.localPath));
+          cmd.payload = { ...cmd.payload, url: dataUrl };
+        } else if (cmd.payload?.remoteUrl) {
+          const dataUrl = await remoteUrlToDataUrl(String(cmd.payload.remoteUrl));
+          cmd.payload = { ...cmd.payload, url: dataUrl };
+        }
       }
 
       const result = await dispatchToBrowser(cmd);
@@ -403,6 +443,7 @@ server.listen(PORT, HOST, () => {
   console.log(
     `[鹤诗的封面制作工坊 · AI接管网关] 已启动于 http://${HOST}:${PORT}`
   );
+  console.log(`  - 默认算力策略: ${latestSnapshot.computeMode} (桌面端 AI 云端算力为主)`);
   console.log(`  - 握手验证: POST http://${HOST}:${PORT}/api/handshake`);
   console.log(`  - 状态查询: GET  http://${HOST}:${PORT}/api/state`);
   console.log(`  - 指令操控: POST http://${HOST}:${PORT}/api/command`);

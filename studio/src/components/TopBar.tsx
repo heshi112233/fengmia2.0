@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { ASPECT_RATIOS, AspectRatioKey } from '../types/cover';
+import { TakeoverComputeMode } from '../utils/agentTakeover';
 
 interface TopBarProps {
   aspectRatio: AspectRatioKey;
@@ -23,6 +24,7 @@ interface TopBarProps {
   isExporting: boolean;
   takeoverEnabled: boolean;
   bridgeConnected: boolean;
+  computeMode: TakeoverComputeMode;
   activeAgentName: string;
   onCopyTakeoverPrompt: () => Promise<void>;
   onOpenTakeoverModal: () => void;
@@ -42,6 +44,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   isExporting,
   takeoverEnabled,
   bridgeConnected,
+  computeMode,
   activeAgentName,
   onCopyTakeoverPrompt,
   onOpenTakeoverModal,
@@ -140,9 +143,13 @@ export const TopBar: React.FC<TopBarProps> = ({
           <Bot className="w-3.5 h-3.5" />
           <span className="hidden lg:inline">
             {activeAgentName
-              ? `已被 ${activeAgentName} 接管`
+              ? `已被 ${activeAgentName} 接管${
+                  computeMode === 'cloud-first' ? '·云端' : ''
+                }`
               : bridgeConnected
-              ? 'AI接管在线'
+              ? computeMode === 'cloud-first'
+                ? 'AI云端接管在线'
+                : 'AI接管在线'
               : 'AI接管'}
           </span>
         </button>

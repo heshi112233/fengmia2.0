@@ -25,6 +25,7 @@ import {
   loadBridgeSettings,
   saveBridgeSettings,
 } from './utils/agentTakeover';
+import { buildAiPrompt } from './utils/aiPromptBuilder';
 import {
   RemovalProgress,
   runLocalBackgroundRemoval,
@@ -542,8 +543,33 @@ export function App() {
           case 'SET_IMAGE': {
             const target = String(p.target || 'subject');
             const imgUrl = String(p.url || '');
-            if (!imgUrl) throw new Error('缺少图片 url 或 localPath');
-            if (target === 'subject') {
+            if (!imgUrl) throw new Error('缺少图片 url / localPath / remoteUrl');
+            if (target === 'ai-bg') {
+              nextState = {
+                ...nextState,
+                aiGeneratedUrl: imgUrl,
+                bgMode: 'ai-bg',
+              };
+              setState(nextState);
+              pushAgentLog(source, '云端注入 AI 电影底图');
+            } else if (target === 'ai-full') {
+              nextState = {
+                ...nextState,
+                aiGeneratedUrl: imgUrl,
+                bgMode: 'ai-full',
+              };
+              setState(nextState);
+              pushAgentLog(source, '云端注入 AI 整图大片');
+            } else if (target === 'subject-cutout') {
+              nextState = {
+                ...nextState,
+                subjectCutoutUrl: imgUrl,
+                subjectOriginalUrl: nextState.subjectOriginalUrl || imgUrl,
+                useCutout: true,
+              };
+              setState(nextState);
+              pushAgentLog(source, '云端注入透明抠像人像');
+            } else if (target === 'subject') {
               nextState = {
                 ...nextState,
                 subjectOriginalUrl: imgUrl,
@@ -553,14 +579,18 @@ export function App() {
               if (p.runCutout) {
                 void runCutoutForUrl(imgUrl);
               }
+              pushAgentLog(source, '注入主人物照片');
             } else if (target === 'secondary') {
               nextState = { ...nextState, secondaryUrl: imgUrl };
               setState(nextState);
+              pushAgentLog(source, '注入副人物 / 道具图片');
             } else if (target === 'background') {
               nextState = { ...nextState, customBgUrl: imgUrl, bgMode: 'custom' };
               setState(nextState);
+              pushAgentLog(source, '注入自定义背景图片');
+            } else {
+              throw new Error(`不支持的图像目标 target: ${target}`);
             }
-            pushAgentLog(source, `注入图片至 ${target}`);
             break;
           }
 
@@ -712,13 +742,22 @@ export function App() {
     connectSse();
 
     const syncHeartbeat = () => {
+      const curState = stateRef.current;
+      const curTpl = TEMPLATE_MAP[curState.templateId];
       fetch(`${base}/api/bridge/state`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           takeoverCode: bridgeSettings.takeoverCode,
           requireCode: bridgeSettings.requireCode,
-          state: stateRef.current,
+          computeMode: bridgeSettings.computeMode,
+          currentTemplatePrompt: {
+            id: curTpl.id,
+            name: curTpl.name,
+            aiBgPrompt: buildAiPrompt(curState, 'ai-bg'),
+            aiFullPrompt: buildAiPrompt(curState, 'ai-full'),
+          },
+          state: curState,
           bounds: boundsRef.current,
           templates: TEMPLATES.map((t) => ({ id: t.id, name: t.name })),
         }),
@@ -754,6 +793,7 @@ export function App() {
     bridgeSettings.bridgeUrl,
     bridgeSettings.takeoverCode,
     bridgeSettings.requireCode,
+    bridgeSettings.computeMode,
     executeStudioCommand,
   ]);
 
@@ -793,6 +833,7 @@ export function App() {
         isExporting={isExporting}
         takeoverEnabled={bridgeSettings.enabled}
         bridgeConnected={bridgeConnected}
+        computeMode={bridgeSettings.computeMode}
         activeAgentName={activeAgentName}
         onCopyTakeoverPrompt={async () => {
           await navigator.clipboard.writeText(buildTakeoverPrompt(bridgeSettings));

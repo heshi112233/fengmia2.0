@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import {
   Bot,
   Check,
+  Cloud,
   Copy,
+  Cpu,
   KeyRound,
   Power,
   RefreshCw,
@@ -13,6 +15,7 @@ import {
 import { AgentLogItem } from '../types/cover';
 import {
   BridgeSettings,
+  TakeoverComputeMode,
   buildHttpApiGuide,
   buildMcpConfigJson,
   buildTakeoverPrompt,
@@ -51,7 +54,11 @@ export const AgentTakeoverModal: React.FC<AgentTakeoverModalProps> = ({
     'C:/Users/尚大剪辑/.gemini/antigravity/scratch/xiaolin-cover-studio',
     settings
   );
-  const httpGuide = buildHttpApiGuide(settings.bridgeUrl, settings.takeoverCode);
+  const httpGuide = buildHttpApiGuide(
+    settings.bridgeUrl,
+    settings.takeoverCode,
+    settings.computeMode
+  );
 
   const copyText = async (
     kind: 'prompt' | 'code' | 'mcp' | 'http',
@@ -176,12 +183,72 @@ export const AgentTakeoverModal: React.FC<AgentTakeoverModalProps> = ({
 
             <details className="rounded-lg bg-zinc-950/90 border border-zinc-800">
               <summary className="px-3 py-1.5 text-[11px] text-zinc-400 cursor-pointer hover:text-zinc-200">
-                预览口令正文（含自动握手指令与全部操控接口）
+                预览口令正文（含云端算力 SOP 与全部操控接口）
               </summary>
               <pre className="px-3 pb-3 pt-1 text-[11px] font-mono text-zinc-300 whitespace-pre-wrap max-h-44 overflow-y-auto leading-relaxed">
                 {takeoverPrompt}
               </pre>
             </details>
+          </div>
+
+          {/* 接管后算力调度策略 */}
+          <div className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2.5">
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-zinc-200">接管后算力调度策略</span>
+              <span className="text-[11px] text-sky-300">
+                {settings.computeMode === 'cloud-first'
+                  ? '当前：云端算力为主'
+                  : '当前：本地渲染为主'}
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {(
+                [
+                  {
+                    id: 'cloud-first' as TakeoverComputeMode,
+                    icon: Cloud,
+                    title: '桌面端 AI 云端算力为主（推荐）',
+                    desc: '文案策划、大片底图/整图、人像精修优先用云端大模型与生图算力完成，工坊专注零乱码排版与四画幅输出。',
+                  },
+                  {
+                    id: 'local-first' as TakeoverComputeMode,
+                    icon: Cpu,
+                    title: '本地浏览器渲染为主',
+                    desc: '优先调用工坊内置程序化底图与本地浏览器 WASM 自动人像抠图，零云端生图消耗。',
+                  },
+                ]
+              ).map((opt) => {
+                const active = settings.computeMode === opt.id;
+                const Icon = opt.icon;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    data-testid={`compute-mode-${opt.id}`}
+                    onClick={() =>
+                      onUpdateSettings({ ...settings, computeMode: opt.id })
+                    }
+                    className={`text-left p-2.5 rounded-xl border transition space-y-1 ${
+                      active
+                        ? 'bg-sky-500/15 border-sky-400/60 text-zinc-100'
+                        : 'bg-zinc-900/60 border-zinc-800 text-zinc-400 hover:border-zinc-600'
+                    }`}
+                  >
+                    <div className="flex items-center gap-1.5 font-bold text-xs">
+                      <Icon
+                        className={`w-3.5 h-3.5 ${
+                          active ? 'text-sky-300' : 'text-zinc-500'
+                        }`}
+                      />
+                      <span>{opt.title}</span>
+                    </div>
+                    <p className="text-[11px] leading-relaxed opacity-85">
+                      {opt.desc}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* 连接状态与开关 */}

@@ -16,7 +16,7 @@ const TOOLS = [
   {
     name: 'heshi_set_cover_content',
     description:
-      '批量更新封面主题文案、模板（T01~T12）、画幅（3:4/16:9/4:3/9:16）或自动智能拆行。',
+      '更新封面文案、模板（T01~T12）与画幅（3:4/16:9/4:3/9:16）。云端算力为主模式下，请优先由桌面端 AI 直接产出精炼 line1/line2/enSubtitle/badgeText，而非依赖 smartParse 机械截断。',
     inputSchema: {
       type: 'object',
       properties: {
@@ -86,14 +86,22 @@ const TOOLS = [
   },
   {
     name: 'heshi_load_local_image',
-    description: '将电脑本地图片文件直接注入工作台（替换主人物、副人物大佬图或自定义背景图）。',
+    description:
+      '将云端生成的电影底图(ai-bg)、整图大片(ai-full)、云端抠好人像(subject-cutout)或本地图片注入工作台（支持 localPath 或 remoteUrl 自动转 Base64 防跨域），优先释放本机浏览器算力。',
     inputSchema: {
       type: 'object',
-      required: ['target', 'localPath'],
+      required: ['target'],
       properties: {
-        target: { type: 'string', enum: ['subject', 'secondary', 'background'] },
-        localPath: { type: 'string', description: '本地图片绝对路径' },
-        runCutout: { type: 'boolean', description: '上传主人物后是否触发本地 AI 抠图' },
+        target: {
+          type: 'string',
+          enum: ['ai-bg', 'ai-full', 'subject-cutout', 'subject', 'secondary', 'background'],
+        },
+        localPath: { type: 'string', description: '本地图片绝对路径（与 remoteUrl 二选一）' },
+        remoteUrl: { type: 'string', description: '云端生图返回的公网图片 URL（网关自动代下载）' },
+        runCutout: {
+          type: 'boolean',
+          description: '仅当 target=subject 且未在云端抠图时才设为 true 触发本地抠图',
+        },
       },
     },
   },
