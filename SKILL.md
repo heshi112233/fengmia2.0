@@ -87,8 +87,9 @@ description: >-
    - 双击运行 `start-studio.bat`（同时拉起 `5178` 工作台与 `5189` AI 接管网关）；
    - 上传人物照 → 点击 **「一键本地 AI 抠图」** → 输入标题点 **「智能拆行配英文」** → 自由添加胶囊/便签/数据卡片；
    - 画布上的 **`L0英文`、`L1第1行`、`L2第2行`、`L3胶囊`、自由卡片、主/副人物** 均支持单独点击选中、拖动位置、四角缩放与独立改色/圆角/旋转，支持一键打包下载 `3:4` / `16:9` / `4:3` / `9:16` 四画幅 ZIP。
-2. **AI 接管直接操控（MCP / HTTP / JS API）**：
-   - 可接入 `./studio/mcp-server.mjs`（MCP 工具 `heshi_get_studio_state` / `heshi_set_cover_content` / `heshi_adjust_element` / `heshi_manage_card` / `heshi_load_local_image` / `heshi_export_cover`），或直接调用本地 HTTP 网关 `http://127.0.0.1:5189/api/command` 与 `/api/export` 实时操控浏览器工作台并导出成片。
+2. **AI 接管直接操控（内置接管口令 / MCP / HTTP / JS API）**：
+   - 点击工作台顶栏 **「复制接管口令」**，可一键复制含动态口令码（`HESHI-XXXX`）与握手指令的完整文本，直接粘贴发给任意桌面大模型（Antigravity / GPT / Claude / Codex）即可握手接管工作台；
+   - 也可接入 `./studio/mcp-server.mjs`（MCP 工具 `heshi_get_studio_state` / `heshi_set_cover_content` / `heshi_adjust_element` / `heshi_manage_card` / `heshi_load_local_image` / `heshi_export_cover`），或带 `X-Takeover-Code` 调用本地 HTTP 网关 `http://127.0.0.1:5189/api/handshake`、`/api/command` 与 `/api/export` 实时操控工作台并导出成片。
 
 ### 引擎 B：AI 大片生图（复杂场景 / 整图融合 / 三方 API）
 当需要电影级实景拼贴、多人物戏剧合成或超强光影质感时：

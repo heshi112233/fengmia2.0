@@ -1,6 +1,7 @@
 import readline from 'node:readline';
 
 const BRIDGE_URL = (process.env.HESHI_BRIDGE_URL || 'http://127.0.0.1:5189').replace(/\/+$/, '');
+const TAKEOVER_CODE = (process.env.HESHI_TAKEOVER_CODE || '').trim();
 
 const TOOLS = [
   {
@@ -112,9 +113,13 @@ const TOOLS = [
 ];
 
 async function callBridge(pathname, method = 'GET', body) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (TAKEOVER_CODE) {
+    headers['X-Takeover-Code'] = TAKEOVER_CODE;
+  }
   const res = await fetch(`${BRIDGE_URL}${pathname}`, {
     method,
-    headers: { 'Content-Type': 'application/json' },
+    headers,
     body: body ? JSON.stringify(body) : undefined,
   });
   const data = await res.json();

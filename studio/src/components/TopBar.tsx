@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Bot,
+  Check,
+  Copy,
   Download,
   Eye,
   EyeOff,
@@ -21,6 +23,8 @@ interface TopBarProps {
   isExporting: boolean;
   takeoverEnabled: boolean;
   bridgeConnected: boolean;
+  activeAgentName: string;
+  onCopyTakeoverPrompt: () => Promise<void>;
   onOpenTakeoverModal: () => void;
 }
 
@@ -38,8 +42,18 @@ export const TopBar: React.FC<TopBarProps> = ({
   isExporting,
   takeoverEnabled,
   bridgeConnected,
+  activeAgentName,
+  onCopyTakeoverPrompt,
   onOpenTakeoverModal,
 }) => {
+  const [copiedPrompt, setCopiedPrompt] = useState(false);
+
+  const handleCopyClick = async () => {
+    await onCopyTakeoverPrompt();
+    setCopiedPrompt(true);
+    setTimeout(() => setCopiedPrompt(false), 2000);
+  };
+
   return (
     <header className="h-14 shrink-0 border-b border-zinc-800 bg-zinc-900/90 backdrop-blur px-4 flex items-center justify-between gap-3">
       {/* 左侧品牌 */}
@@ -89,12 +103,32 @@ export const TopBar: React.FC<TopBarProps> = ({
         })}
       </div>
 
-      {/* 右侧导出与安全区 */}
+      {/* 右侧导出与 AI 接管 */}
       <div className="flex items-center gap-2">
+        <button
+          onClick={handleCopyClick}
+          data-agent-action="copy-takeover-prompt"
+          title="一键复制内置 AI 接管口令，直接粘贴发送给 GPT / Antigravity / Claude 等大模型即可接管本工坊"
+          className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 ${
+            copiedPrompt
+              ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300'
+              : 'bg-amber-400/10 hover:bg-amber-400/20 border-amber-400/40 text-amber-300'
+          }`}
+        >
+          {copiedPrompt ? (
+            <Check className="w-3.5 h-3.5" />
+          ) : (
+            <Copy className="w-3.5 h-3.5" />
+          )}
+          <span className="hidden xl:inline">
+            {copiedPrompt ? '已复制接管口令' : '复制接管口令'}
+          </span>
+        </button>
+
         <button
           onClick={onOpenTakeoverModal}
           data-agent-action="open-takeover"
-          title="查看并配置 AI 接管接口（支持 Antigravity / GPT / MCP）"
+          title="查看并管理 AI 接管口令、操作日志与 MCP/HTTP 接口"
           className={`px-2.5 py-1.5 rounded-lg text-xs border transition flex items-center gap-1.5 ${
             bridgeConnected
               ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
@@ -105,7 +139,11 @@ export const TopBar: React.FC<TopBarProps> = ({
         >
           <Bot className="w-3.5 h-3.5" />
           <span className="hidden lg:inline">
-            {bridgeConnected ? 'AI接管在线' : 'AI接管'}
+            {activeAgentName
+              ? `已被 ${activeAgentName} 接管`
+              : bridgeConnected
+              ? 'AI接管在线'
+              : 'AI接管'}
           </span>
         </button>
 
@@ -119,7 +157,7 @@ export const TopBar: React.FC<TopBarProps> = ({
           }`}
         >
           {showSafeZones ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-          <span className="hidden md:inline">安全区</span>
+          <span className="hidden 2xl:inline">安全区</span>
         </button>
 
         <select

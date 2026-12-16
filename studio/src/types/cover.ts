@@ -253,6 +253,7 @@ export interface StudioCommand {
   id?: string;
   source?: string;
   type:
+    | 'HANDSHAKE'
     | 'PATCH_STATE'
     | 'SET_COVER'
     | 'SET_TEMPLATE'

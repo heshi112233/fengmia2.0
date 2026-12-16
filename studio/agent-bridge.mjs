@@ -9,6 +9,10 @@ let latestSnapshot = {
   connected: false,
   lastHeartbeatAt: 0,
   appName: '鹤诗的封面制作工坊',
+  takeoverCode: '',
+  requireCode: true,
+  activeAgentName: '',
+  activeAgentAt: 0,
   state: null,
   bounds: [],
   templates: [],
@@ -21,7 +25,10 @@ const pendingWaiters = new Map();
 function setCorsHeaders(res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader(
+    'Access-Control-Allow-Headers',
+    'Content-Type, Authorization, X-Takeover-Code'
+  );
 }
 
 function sendJson(res, status, data) {
@@ -62,10 +69,25 @@ function isBrowserOnline() {
   return Date.now() - latestSnapshot.lastHeartbeatAt < 10000;
 }
 
+function verifyTakeoverCode(req, urlObj, body = {}) {
+  if (!latestSnapshot.requireCode || !latestSnapshot.takeoverCode) {
+    return true;
+  }
+  const supplied =
+    req.headers['x-takeover-code'] ||
+    urlObj.searchParams.get('code') ||
+    body?.code ||
+    '';
+  return (
+    String(supplied).trim().toUpperCase() ===
+    String(latestSnapshot.takeoverCode).trim().toUpperCase()
+  );
+}
+
 function dispatchToBrowser(command, timeoutMs = 15000) {
   if (!isBrowserOnline()) {
     return Promise.reject(
-      new Error('工作台网页未连接 AI 接管网关。请先在工作台顶部点击「AI 接管」并开启桥接开关。')
+      new Error('工作台网页未连接 AI 接管网关。请先在工作台顶部点击「AI接管」并开启桥接开关。')
     );
   }
   const id = `cmd_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
@@ -142,6 +164,11 @@ const server = http.createServer(async (req, res) => {
         ok: true,
         bridgePort: PORT,
         browserOnline: isBrowserOnline(),
+        requireCode: latestSnapshot.requireCode,
+        activeAgentName:
+          Date.now() - latestSnapshot.activeAgentAt < 10 * 60 * 1000
+            ? latestSnapshot.activeAgentName
+            : '',
         sseClients: sseClients.size,
       });
       return;
@@ -160,7 +187,6 @@ const server = http.createServer(async (req, res) => {
       latestSnapshot.lastHeartbeatAt = Date.now();
       latestSnapshot.connected = true;
 
-      // 补发积压队列
       while (pendingQueue.length > 0) {
         const nextCmd = pendingQueue.shift();
         res.write(`event: command\ndata: ${JSON.stringify(nextCmd)}\n\n`);
@@ -181,19 +207,34 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    // 3. 浏览器端上报状态与心跳（同时顺带拉取备用队列）
+    // 3. 浏览器端上报状态与动态口令配置
     if (req.method === 'POST' && pathname === '/api/bridge/state') {
       const body = await readJsonBody(req);
       latestSnapshot = {
         ...latestSnapshot,
         connected: true,
         lastHeartbeatAt: Date.now(),
+        takeoverCode:
+          body.takeoverCode !== undefined
+            ? String(body.takeoverCode)
+            : latestSnapshot.takeoverCode,
+        requireCode:
+          body.requireCode !== undefined
+            ? Boolean(body.requireCode)
+            : latestSnapshot.requireCode,
         state: body.state ?? latestSnapshot.state,
         bounds: body.bounds ?? latestSnapshot.bounds,
         templates: body.templates ?? latestSnapshot.templates,
       };
       const commands = pendingQueue.splice(0, pendingQueue.length);
-      sendJson(res, 200, { ok: true, commands });
+      sendJson(res, 200, {
+        ok: true,
+        commands,
+        activeAgentName:
+          Date.now() - latestSnapshot.activeAgentAt < 10 * 60 * 1000
+            ? latestSnapshot.activeAgentName
+            : '',
+      });
       return;
     }
 
@@ -219,8 +260,57 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    // 5. 外部 AI 查询当前工作台完整状态
+    // 5. 外部 AI 握手接入（校验接管口令并通知界面显示接管中）
+    if (req.method === 'POST' && pathname === '/api/handshake') {
+      const body = await readJsonBody(req);
+      if (!verifyTakeoverCode(req, urlObj, body)) {
+        sendJson(res, 401, {
+          ok: false,
+          error: '接管口令无效或已刷新，请在工作台重新复制最新接管口令。',
+        });
+        return;
+      }
+
+      const agentName = String(body.agentName || body.source || '桌面AI模型').slice(0, 32);
+      latestSnapshot.activeAgentName = agentName;
+      latestSnapshot.activeAgentAt = Date.now();
+
+      if (isBrowserOnline()) {
+        try {
+          await dispatchToBrowser(
+            {
+              type: 'HANDSHAKE',
+              source: agentName,
+              payload: { agentName },
+            },
+            5000
+          );
+        } catch {
+          // 浏览器通知失败不影响握手返回状态
+        }
+      }
+
+      sendJson(res, 200, {
+        ok: true,
+        message: `握手成功！${agentName} 已接管「鹤诗的封面制作工坊」`,
+        browserOnline: isBrowserOnline(),
+        activeAgentName: agentName,
+        state: latestSnapshot.state,
+        bounds: latestSnapshot.bounds,
+        templates: latestSnapshot.templates,
+      });
+      return;
+    }
+
+    // 6. 外部 AI 查询当前工作台完整状态
     if (req.method === 'GET' && pathname === '/api/state') {
+      if (!verifyTakeoverCode(req, urlObj)) {
+        sendJson(res, 401, {
+          ok: false,
+          error: '接管口令无效或已刷新，请在工作台重新复制最新接管口令。',
+        });
+        return;
+      }
       sendJson(res, 200, {
         ok: true,
         browserOnline: isBrowserOnline(),
@@ -232,15 +322,26 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    // 6. 外部 AI 下发操控指令
+    // 7. 外部 AI 下发操控指令
     if (req.method === 'POST' && pathname === '/api/command') {
       const cmd = await readJsonBody(req);
+      if (!verifyTakeoverCode(req, urlObj, cmd)) {
+        sendJson(res, 401, {
+          ok: false,
+          error: '接管口令无效或已刷新，请在工作台重新复制最新接管口令。',
+        });
+        return;
+      }
       if (!cmd || !cmd.type) {
         sendJson(res, 400, { ok: false, error: '缺少 command.type 字段' });
         return;
       }
 
-      // 特殊增强：支持从本地磁盘读取图片路径转为 DataURL 发给浏览器
+      if (cmd.source) {
+        latestSnapshot.activeAgentName = String(cmd.source).slice(0, 32);
+        latestSnapshot.activeAgentAt = Date.now();
+      }
+
       if (cmd.type === 'SET_IMAGE' && cmd.payload?.localPath && !cmd.payload?.url) {
         const dataUrl = localFileToDataUrl(String(cmd.payload.localPath));
         cmd.payload = { ...cmd.payload, url: dataUrl };
@@ -256,12 +357,19 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    // 7. 外部 AI 导出成品图（可直接保存本地磁盘或返回 Base64）
+    // 8. 外部 AI 导出成品图
     if (req.method === 'POST' && pathname === '/api/export') {
       const body = await readJsonBody(req);
+      if (!verifyTakeoverCode(req, urlObj, body)) {
+        sendJson(res, 401, {
+          ok: false,
+          error: '接管口令无效或已刷新，请在工作台重新复制最新接管口令。',
+        });
+        return;
+      }
       const result = await dispatchToBrowser({
         type: 'EXPORT_IMAGE',
-        source: body.source || 'HTTP_API',
+        source: body.source || latestSnapshot.activeAgentName || 'HTTP_API',
         payload: {
           aspectRatio: body.aspectRatio,
           format: body.format || 'png',
@@ -295,6 +403,7 @@ server.listen(PORT, HOST, () => {
   console.log(
     `[鹤诗的封面制作工坊 · AI接管网关] 已启动于 http://${HOST}:${PORT}`
   );
+  console.log(`  - 握手验证: POST http://${HOST}:${PORT}/api/handshake`);
   console.log(`  - 状态查询: GET  http://${HOST}:${PORT}/api/state`);
   console.log(`  - 指令操控: POST http://${HOST}:${PORT}/api/command`);
   console.log(`  - 导出图片: POST http://${HOST}:${PORT}/api/export`);

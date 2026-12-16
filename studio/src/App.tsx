@@ -20,6 +20,7 @@ import {
 } from './types/cover';
 import {
   BridgeSettings,
+  buildTakeoverPrompt,
   getStudioCapabilities,
   loadBridgeSettings,
   saveBridgeSettings,
@@ -124,6 +125,7 @@ export function App() {
     loadBridgeSettings()
   );
   const [bridgeConnected, setBridgeConnected] = useState(false);
+  const [activeAgentName, setActiveAgentName] = useState('');
   const [takeoverModalOpen, setTakeoverModalOpen] = useState(false);
   const [agentLogs, setAgentLogs] = useState<AgentLogItem[]>([]);
 
@@ -286,6 +288,13 @@ export function App() {
 
       try {
         switch (cmd.type) {
+          case 'HANDSHAKE': {
+            const agentName = String(p.agentName || source || '桌面AI模型');
+            setActiveAgentName(agentName);
+            pushAgentLog(agentName, '已通过接管口令握手接入工作台');
+            break;
+          }
+
           case 'PATCH_STATE': {
             nextState = { ...nextState, ...(p as Partial<CoverState>) };
             setState(nextState);
@@ -707,6 +716,8 @@ export function App() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          takeoverCode: bridgeSettings.takeoverCode,
+          requireCode: bridgeSettings.requireCode,
           state: stateRef.current,
           bounds: boundsRef.current,
           templates: TEMPLATES.map((t) => ({ id: t.id, name: t.name })),
@@ -716,6 +727,9 @@ export function App() {
         .then((data) => {
           if (disposed) return;
           setBridgeConnected(true);
+          setActiveAgentName(
+            typeof data?.activeAgentName === 'string' ? data.activeAgentName : ''
+          );
           if (Array.isArray(data?.commands)) {
             for (const c of data.commands) {
               void handleBridgeCommand(c);
@@ -735,7 +749,13 @@ export function App() {
       clearInterval(hbTimer);
       es?.close();
     };
-  }, [bridgeSettings.enabled, bridgeSettings.bridgeUrl, executeStudioCommand]);
+  }, [
+    bridgeSettings.enabled,
+    bridgeSettings.bridgeUrl,
+    bridgeSettings.takeoverCode,
+    bridgeSettings.requireCode,
+    executeStudioCommand,
+  ]);
 
   const handleExportSingle = async () => {
     setIsExporting(true);
@@ -773,6 +793,10 @@ export function App() {
         isExporting={isExporting}
         takeoverEnabled={bridgeSettings.enabled}
         bridgeConnected={bridgeConnected}
+        activeAgentName={activeAgentName}
+        onCopyTakeoverPrompt={async () => {
+          await navigator.clipboard.writeText(buildTakeoverPrompt(bridgeSettings));
+        }}
         onOpenTakeoverModal={() => setTakeoverModalOpen(true)}
       />
 
@@ -825,6 +849,7 @@ export function App() {
           saveBridgeSettings(next);
         }}
         bridgeConnected={bridgeConnected}
+        activeAgentName={activeAgentName}
         logs={agentLogs}
         onClearLogs={() => setAgentLogs([])}
         onTestSelfCommand={() => {
