@@ -81,7 +81,7 @@ description: >-
 ## 五、双引擎制作执行流（优先本地工作台，按需融合 AI 大片）
 
 ### 引擎 A：本地封面工作台秒出（零费用、毫秒级实时精调）
-工作台源码位于本技能仓库内嵌目录 `./studio/`（本机独立工作台路径：`C:\Users\尚大剪辑\.gemini\antigravity\scratch\xiaolin-cover-studio\`）。
+「鹤诗的封面制作工坊」源码位于本技能仓库内嵌目录 `./studio/`（本机独立工作台路径：`C:\Users\尚大剪辑\.gemini\antigravity\scratch\xiaolin-cover-studio\`）。
 
 1. 若用户要亲自拖拽调图、测试多版式或批量导出四画幅：
    - 进入工作台目录双击运行 `start-studio.bat`（或在目录执行 `npm install && npm run dev`）；

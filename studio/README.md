@@ -1,15 +1,15 @@
-# 小Lin说封面工坊（xiaolin-cover-studio）
+# 鹤诗的封面制作工坊
 
-基于抖音博主「小Lin说」主页前 100 张爆款封面视觉拆解打造的双引擎、四画幅短视频封面工作台。
+基于抖音博主「小Lin说」主页前 100 张爆款封面视觉拆解打造的双引擎、四画幅短视频封面工作台（对应技能 `fengmia2.0`）。
 
 ## 快速启动
 
-1. Windows 用户直接双击 `start-studio.bat`，或在目录终端执行：
+1. Windows 用户直接双击 `start-studio.bat`（依赖安装与服务就绪后自动弹出浏览器），或在目录终端执行：
    ```bash
    npm install
    npm run dev
    ```
-2. 浏览器访问 `http://localhost:5178`。
+2. 浏览器访问 `http://127.0.0.1:5178/`（请勿直接双击打开 `index.html`）。
 
 ## 两步极速出图
 

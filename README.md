@@ -1,6 +1,6 @@
-# fengmia2.0 · 短视频封面复刻技能与四画幅工作台
+# fengmia2.0 · 短视频封面复刻技能与「鹤诗的封面制作工坊」
 
-基于抖音博主「小Lin说」（`lindsay.zou`，1459.5 万粉丝）主页前 **100 张**爆款短视频封面视觉基因拆解打造的 **Agent Skill + 本地双引擎封面工作台**一体化开源仓库。
+基于抖音博主「小Lin说」（`lindsay.zou`，1459.5 万粉丝）主页前 **100 张**爆款短视频封面视觉基因拆解打造的 **Agent Skill + 本地双引擎「鹤诗的封面制作工坊」**一体化开源仓库。
 
 只要放入 **人物照片 + 短视频封面标题**，即可一键生成 **`3:4` 竖屏、`16:9` 横屏、`4:3` 横屏（含 B 站 16:9 居中安全带）与 `9:16` 全屏** 四种规格的高清封面。
 
@@ -28,7 +28,7 @@ fengmia2.0/
 │   └── template-prompts.md           # 12 套模板 AI 电影背景/整图生图提示词配方库
 ├── data/
 │   └── xiaolin_top100.json           # 前 100 条作品清洗数据集（标题/点赞/模板分布）
-├── studio/                           # 四画幅双引擎可视化封面工作台源码 (Vite + React + TS)
+├── studio/                           # 「鹤诗的封面制作工坊」源码 (Vite + React + TS)
 │   ├── src/
 │   ├── start-studio.bat              # Windows 一键启动脚本
 │   └── package.json
@@ -57,7 +57,7 @@ git clone https://github.com/heshi112233/fengmia2.0.git ~/.gemini/config/skills/
 
 ---
 
-## 如何启动可视化封面工作台
+## 如何启动「鹤诗的封面制作工坊」
 
 进入仓库内的 `studio/` 目录：
 
@@ -68,4 +68,4 @@ git clone https://github.com/heshi112233/fengmia2.0.git ~/.gemini/config/skills/
   npm install
   npm run dev
   ```
-启动后在浏览器访问 `http://localhost:5178` 即可使用。
+启动后会自动弹出浏览器访问 `http://127.0.0.1:5178/` 即可使用（请勿直接双击打开 `index.html`）。

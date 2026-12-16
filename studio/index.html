@@ -3,16 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>小Lin说封面工坊 · 12模板×4画幅双引擎工作台</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@700;900&family=Noto+Serif+SC:wght@700;900&family=Oswald:wght@500;600&display=swap"
-      rel="stylesheet"
-    />
+    <title>鹤诗的封面制作工坊 · 12模板×4画幅双引擎工作台</title>
   </head>
   <body class="bg-zinc-950 text-zinc-100 antialiased selection:bg-amber-400 selection:text-zinc-950">
-    <div id="root"></div>
+    <div id="root">
+      <div
+        id="boot-fallback"
+        style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#09090b;color:#e4e4e7;font-family:'Microsoft YaHei UI','Microsoft YaHei',sans-serif;padding:24px;text-align:center;"
+      >
+        <div style="font-size:20px;font-weight:700;color:#fbbf24;margin-bottom:10px;">
+          鹤诗的封面制作工坊
+        </div>
+        <div id="boot-tip" style="font-size:13px;color:#a1a1aa;line-height:1.8;">
+          正在加载工作台界面，请稍候...
+        </div>
+      </div>
+    </div>
+    <script>
+      if (window.location.protocol === 'file:') {
+        var tip = document.getElementById('boot-tip');
+        if (tip) {
+          tip.innerHTML =
+            '检测到您直接用浏览器打开了本地 HTML 文件（file:// 协议无法加载模块）。<br/>' +
+            '请返回工作台文件夹，双击运行 <strong style="color:#fbbf24;">start-studio.bat</strong> 启动工作台！';
+        }
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

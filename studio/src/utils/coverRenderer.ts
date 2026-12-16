@@ -41,12 +41,12 @@ function seededRandom(seed: number): () => number {
 function getFontFamily(style: FontStyleType): string {
   switch (style) {
     case 'brush':
-      return '"Ma Shan Zheng", "STXingkai", "KaiTi", "Noto Sans SC", serif';
+      return '"STXingkai", "FZShuTi", "KaiTi", "STKaiti", serif';
     case 'editorial-serif':
-      return '"Noto Serif SC", "Songti SC", "SimSun", "Noto Sans SC", serif';
+      return '"SimSun", "Songti SC", "STSong", serif';
     case 'heavy-sans':
     default:
-      return '"Noto Sans SC", "Microsoft YaHei", "PingFang SC", "SimHei", sans-serif';
+      return '"Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "SimHei", sans-serif';
   }
 }
 
@@ -584,7 +584,7 @@ function drawTrackedEnglishSubtitle(
   if (!text.trim()) return;
   const upper = text.toUpperCase();
   ctx.save();
-  ctx.font = `600 ${fontSize}px "Oswald", "Arial Narrow", "Noto Sans SC", sans-serif`;
+  ctx.font = `600 ${fontSize}px "Arial Narrow", "Impact", "Segoe UI", sans-serif`;
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'left';
   ctx.fillStyle = color;
@@ -616,7 +616,7 @@ function drawCapsuleBadge(
 ) {
   if (!text.trim()) return;
   ctx.save();
-  ctx.font = `800 ${fontSize}px "Noto Sans SC", "Microsoft YaHei", sans-serif`;
+  ctx.font = `800 ${fontSize}px "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif`;
   const textW = ctx.measureText(text).width;
   const padX = fontSize * 0.85;
   const boxW = textW + padX * 2;
@@ -650,7 +650,7 @@ function drawSafeZoneOverlay(
   ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
   ctx.lineWidth = 2.5;
   ctx.setLineDash([12, 8]);
-  ctx.font = '600 22px "Noto Sans SC", sans-serif';
+  ctx.font = '600 22px "Microsoft YaHei UI", "Microsoft YaHei", sans-serif';
   ctx.fillStyle = 'rgba(56, 189, 248, 0.9)';
 
   if (ratio === '3:4') {
@@ -1042,7 +1042,7 @@ export async function exportSingleCover(
     );
   });
 
-  const safeName = (state.line1 + state.line2 || 'xiaolin_cover')
+  const safeName = (state.line1 + state.line2 || 'heshi_cover')
     .replace(/[\\/:*?"<>|?!]/g, '')
     .slice(0, 20);
   const url = URL.createObjectURL(blob);
@@ -1061,7 +1061,7 @@ export async function exportAllRatiosZip(
   const zip = new JSZip();
   const mime = format === 'jpeg' ? 'image/jpeg' : 'image/png';
   const ext = format === 'jpeg' ? 'jpg' : 'png';
-  const safeName = (state.line1 + state.line2 || 'xiaolin_cover')
+  const safeName = (state.line1 + state.line2 || 'heshi_cover')
     .replace(/[\\/:*?"<>|?!]/g, '')
     .slice(0, 20);
 

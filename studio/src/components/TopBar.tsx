@@ -37,12 +37,12 @@ export const TopBar: React.FC<TopBarProps> = ({
     <header className="h-14 shrink-0 border-b border-zinc-800 bg-zinc-900/90 backdrop-blur px-4 flex items-center justify-between gap-3">
       {/* 左侧品牌 */}
       <div className="flex items-center gap-2.5 min-w-0">
-        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 text-zinc-950 font-black flex items-center justify-center shadow-lg shadow-amber-500/20">
-          Lin
+        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 text-zinc-950 text-xs font-black flex items-center justify-center shadow-lg shadow-amber-500/20">
+          鹤诗
         </div>
         <div className="leading-tight">
           <div className="text-sm font-bold text-zinc-100 flex items-center gap-1.5">
-            小Lin说封面工坊
+            鹤诗的封面制作工坊
             <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">
               12模板 × 4画幅
             </span>
