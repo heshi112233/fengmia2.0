@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import {
+  Cpu,
   ImagePlus,
   Plus,
   Scissors,
@@ -19,6 +20,7 @@ import {
   TemplateGroup,
 } from '../types/cover';
 import { RemovalProgress } from '../utils/backgroundRemoval';
+import { HardwarePreference, HardwareProfile } from '../utils/hardwareProfile';
 
 interface LeftPanelProps {
   state: CoverState;
@@ -29,6 +31,9 @@ interface LeftPanelProps {
   onTriggerCutout: () => void;
   cutoutProgress: RemovalProgress | null;
   onToggleUseCutout: (use: boolean) => void;
+  hardwareProfile: HardwareProfile | null;
+  hardwarePref: HardwarePreference;
+  onChangeHardwarePref: (pref: HardwarePreference) => void;
   onUploadSecondary: (file: File) => void;
   onClearSecondary: () => void;
   onUpdateFields: (patch: Partial<CoverState>) => void;
@@ -53,6 +58,9 @@ export const LeftPanel: React.FC<LeftPanelProps> = ({
   onTriggerCutout,
   cutoutProgress,
   onToggleUseCutout,
+  hardwareProfile,
+  hardwarePref,
+  onChangeHardwarePref,
   onUploadSecondary,
   onClearSecondary,
   onUpdateFields,
@@ -210,6 +218,36 @@ export const LeftPanel: React.FC<LeftPanelProps> = ({
           >
             {state.useCutout ? '抠图模式' : '实拍整图'}
           </button>
+        </div>
+
+        {/* 硬件算力自适应状态条（绝不写死型号，动态适配当前电脑） */}
+        <div className="flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-zinc-950/80 border border-zinc-800/90 text-[10px]">
+          <div
+            className="flex items-center gap-1 min-w-0 text-zinc-400"
+            title={
+              hardwareProfile
+                ? `显卡：${hardwareProfile.gpuRenderer}\n线程：${hardwareProfile.cpuCores} 核\n策略：${hardwareProfile.resolved.reason}`
+                : '正在探测当前硬件配置...'
+            }
+          >
+            <Cpu className="w-3 h-3 text-sky-400 shrink-0" />
+            <span className="truncate">
+              {hardwareProfile
+                ? `${hardwareProfile.resolved.tierLabel} · ${hardwareProfile.gpuRenderer}`
+                : '探测本机显卡与硬件中...'}
+            </span>
+          </div>
+          <select
+            data-testid="hardware-pref-select"
+            value={hardwarePref}
+            onChange={(e) => onChangeHardwarePref(e.target.value as HardwarePreference)}
+            className="bg-zinc-900 border border-zinc-700 rounded px-1.5 py-0.5 text-[10px] text-zinc-200 focus:outline-none focus:border-amber-400 shrink-0"
+          >
+            <option value="auto">自动适配当前配置</option>
+            <option value="gpu-fp16">GPU 硬件加速(fp16)</option>
+            <option value="cpu-fp16">CPU 多核均衡(fp16)</option>
+            <option value="cpu-quint8">CPU 轻量省内存</option>
+          </select>
         </div>
 
         {cutoutProgress && (

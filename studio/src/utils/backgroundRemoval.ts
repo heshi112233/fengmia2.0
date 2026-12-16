@@ -1,3 +1,8 @@
+import {
+  HardwarePreference,
+  detectHardwareProfile,
+} from './hardwareProfile';
+
 export interface RemovalProgress {
   stage: 'loading' | 'processing' | 'done' | 'error';
   message: string;
@@ -5,28 +10,26 @@ export interface RemovalProgress {
 }
 
 /**
- * 本地浏览器端 AI 自动人像抠图（基于 @imgly/background-removal，懒加载）
+ * 本地浏览器端 AI 自动人像抠图（依据当前设备硬件动态搭配 GPU/CPU 与模型，失败自动降级）
  */
 export async function runLocalBackgroundRemoval(
   imageUrl: string,
-  onProgress?: (p: RemovalProgress) => void
+  onProgress?: (p: RemovalProgress) => void,
+  preference: HardwarePreference = 'auto'
 ): Promise<string> {
+  const hw = await detectHardwareProfile(preference);
+  const { device, model, tierLabel } = hw.resolved;
+
   onProgress?.({
     stage: 'loading',
-    message: '正在初始化本地抠图引擎（首次需拉取轻量 WASM 模型）...',
+    message: `已自动匹配当前设备 (${tierLabel})，正在初始化引擎...`,
     percent: 12,
   });
 
   const { removeBackground } = await import('@imgly/background-removal');
 
-  onProgress?.({
-    stage: 'processing',
-    message: '正在精细分离人物轮廓...',
-    percent: 45,
-  });
-
-  const blob = await removeBackground(imageUrl, {
-    progress: (key: string, current: number, total: number) => {
+  const makeProgressHandler =
+    (label: string) => (key: string, current: number, total: number) => {
       if (total > 0) {
         const ratio = Math.min(1, current / total);
         const pct = key.includes('fetch')
@@ -35,13 +38,39 @@ export async function runLocalBackgroundRemoval(
         onProgress?.({
           stage: 'processing',
           message: key.includes('fetch')
-            ? `加载本地抠图模型中 ${Math.round(ratio * 100)}%`
-            : `AI 分离人像与背景中 ${Math.round(ratio * 100)}%`,
+            ? `加载本地抠图模型 (${label}) ${Math.round(ratio * 100)}%`
+            : `AI 分离人像与背景 (${label}) ${Math.round(ratio * 100)}%`,
           percent: pct,
         });
       }
-    },
-  });
+    };
+
+  let blob: Blob;
+  try {
+    blob = await removeBackground(imageUrl, {
+      device,
+      model,
+      proxyToWorker: true,
+      progress: makeProgressHandler(tierLabel),
+    });
+  } catch (err) {
+    // 若硬件 GPU 推理失败（例如驱动或 WebGPU 上下文受限），自动平滑降级为 CPU 轻量模式
+    if (device === 'gpu') {
+      onProgress?.({
+        stage: 'processing',
+        message: '当前 GPU 加速不可用，已自动切换为 CPU 轻量兼容模式...',
+        percent: 35,
+      });
+      blob = await removeBackground(imageUrl, {
+        device: 'cpu',
+        model: 'isnet_quint8',
+        proxyToWorker: true,
+        progress: makeProgressHandler('CPU · quint8'),
+      });
+    } else {
+      throw err;
+    }
+  }
 
   onProgress?.({
     stage: 'done',

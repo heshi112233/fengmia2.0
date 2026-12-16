@@ -31,6 +31,13 @@ import {
   runLocalBackgroundRemoval,
 } from './utils/backgroundRemoval';
 import {
+  HardwarePreference,
+  HardwareProfile,
+  detectHardwareProfile,
+  loadHardwarePreference,
+  saveHardwarePreference,
+} from './utils/hardwareProfile';
+import {
   exportAllRatiosZip,
   exportSingleCover,
   renderCoverToDataUrl,
@@ -129,11 +136,29 @@ export function App() {
   const [activeAgentName, setActiveAgentName] = useState('');
   const [takeoverModalOpen, setTakeoverModalOpen] = useState(false);
   const [agentLogs, setAgentLogs] = useState<AgentLogItem[]>([]);
+  const [hardwarePref, setHardwarePref] = useState<HardwarePreference>(() =>
+    loadHardwarePreference()
+  );
+  const [hardwareProfile, setHardwareProfile] = useState<HardwareProfile | null>(null);
 
   const stateRef = useRef(state);
   const boundsRef = useRef(boundsList);
+  const hardwareRef = useRef(hardwareProfile);
+  const hardwarePrefRef = useRef(hardwarePref);
   stateRef.current = state;
   boundsRef.current = boundsList;
+  hardwareRef.current = hardwareProfile;
+  hardwarePrefRef.current = hardwarePref;
+
+  useEffect(() => {
+    let active = true;
+    detectHardwareProfile(hardwarePref).then((profile) => {
+      if (active) setHardwareProfile(profile);
+    });
+    return () => {
+      active = false;
+    };
+  }, [hardwarePref]);
 
   const pushAgentLog = useCallback(
     (source: string, summary: string, ok = true) => {
@@ -201,8 +226,10 @@ export function App() {
 
   const runCutoutForUrl = useCallback(async (targetUrl: string) => {
     try {
-      const cutoutUrl = await runLocalBackgroundRemoval(targetUrl, (p) =>
-        setCutoutProgress(p)
+      const cutoutUrl = await runLocalBackgroundRemoval(
+        targetUrl,
+        (p) => setCutoutProgress(p),
+        hardwarePrefRef.current
       );
       setState((prev) => ({
         ...prev,
@@ -751,6 +778,7 @@ export function App() {
           takeoverCode: bridgeSettings.takeoverCode,
           requireCode: bridgeSettings.requireCode,
           computeMode: bridgeSettings.computeMode,
+          browserHardware: hardwareRef.current,
           currentTemplatePrompt: {
             id: curTpl.id,
             name: curTpl.name,
@@ -854,6 +882,12 @@ export function App() {
           onTriggerCutout={handleTriggerCutout}
           cutoutProgress={cutoutProgress}
           onToggleUseCutout={(use) => updateFields({ useCutout: use })}
+          hardwareProfile={hardwareProfile}
+          hardwarePref={hardwarePref}
+          onChangeHardwarePref={(pref) => {
+            setHardwarePref(pref);
+            saveHardwarePreference(pref);
+          }}
           onUploadSecondary={handleUploadSecondary}
           onClearSecondary={() => updateFields({ secondaryUrl: null })}
           onUpdateFields={updateFields}

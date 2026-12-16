@@ -1,9 +1,21 @@
 import http from 'node:http';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 
 const PORT = Number(process.env.HESHI_BRIDGE_PORT || 5189);
 const HOST = '127.0.0.1';
+
+function getHostHardware() {
+  const cpus = os.cpus() || [];
+  return {
+    platform: process.platform,
+    arch: process.arch,
+    cpuModel: cpus[0]?.model || 'Unknown CPU',
+    cpuCores: cpus.length || 1,
+    totalMemGb: Math.round((os.totalmem() / (1024 * 1024 * 1024)) * 10) / 10,
+  };
+}
 
 let latestSnapshot = {
   connected: false,
@@ -12,6 +24,7 @@ let latestSnapshot = {
   takeoverCode: '',
   requireCode: true,
   computeMode: 'cloud-first',
+  browserHardware: null,
   currentTemplatePrompt: null,
   activeAgentName: '',
   activeAgentAt: 0,
@@ -186,6 +199,10 @@ const server = http.createServer(async (req, res) => {
         browserOnline: isBrowserOnline(),
         requireCode: latestSnapshot.requireCode,
         computeMode: latestSnapshot.computeMode,
+        hardware: {
+          host: getHostHardware(),
+          browser: latestSnapshot.browserHardware,
+        },
         activeAgentName:
           Date.now() - latestSnapshot.activeAgentAt < 10 * 60 * 1000
             ? latestSnapshot.activeAgentName
@@ -247,6 +264,10 @@ const server = http.createServer(async (req, res) => {
           body.computeMode !== undefined
             ? String(body.computeMode)
             : latestSnapshot.computeMode,
+        browserHardware:
+          body.browserHardware !== undefined
+            ? body.browserHardware
+            : latestSnapshot.browserHardware,
         currentTemplatePrompt:
           body.currentTemplatePrompt !== undefined
             ? body.currentTemplatePrompt
@@ -326,6 +347,10 @@ const server = http.createServer(async (req, res) => {
         activeAgentName: agentName,
         computeMode: latestSnapshot.computeMode,
         computePolicy: getComputePolicyText(latestSnapshot.computeMode),
+        hardware: {
+          host: getHostHardware(),
+          browser: latestSnapshot.browserHardware,
+        },
         currentTemplatePrompt: latestSnapshot.currentTemplatePrompt,
         state: latestSnapshot.state,
         bounds: latestSnapshot.bounds,
@@ -349,6 +374,10 @@ const server = http.createServer(async (req, res) => {
         lastHeartbeatAt: latestSnapshot.lastHeartbeatAt,
         computeMode: latestSnapshot.computeMode,
         computePolicy: getComputePolicyText(latestSnapshot.computeMode),
+        hardware: {
+          host: getHostHardware(),
+          browser: latestSnapshot.browserHardware,
+        },
         currentTemplatePrompt: latestSnapshot.currentTemplatePrompt,
         state: latestSnapshot.state,
         bounds: latestSnapshot.bounds,
